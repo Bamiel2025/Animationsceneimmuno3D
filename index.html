@@ -1,0 +1,4542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Leuco3D · Immunité 3D Interactive — SVT Cycle 4 · Collège</title>
+  <meta name="description" content="Exploration microscopique 3D interactive et quiz SVT : phagocytose, lymphocytes B, spécificité des anticorps et lymphocytes T cytotoxiques." />
+  <meta name="theme-color" content="#0c0d10" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("immunite3d-theme") === "clair") {
+          document.documentElement.setAttribute("data-theme", "clair");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* ==========================================================================
+       LEUCO3D × IMMUNITÉ 3D — DARK MICROSCOPY STUDIO DESIGN SYSTEM
+       100% Offline-Ready (file:/// & http://), Zero External Dependencies
+       ========================================================================== */
+    :root {
+      --noir: #08090c;
+      --fond: #0c0d10;
+      --fond-elev: #13151a;
+      --panneau: rgba(24, 25, 29, 0.86);
+      --panneau-plein: rgba(22, 23, 28, 0.95);
+      --surface-douce: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.085);
+      --bord: rgba(255, 255, 255, 0.11);
+      --bord-fort: rgba(255, 255, 255, 0.20);
+      --texte: #f4f4f6;
+      --texte-sec: #c6c9d4;
+      --gris: #9095a6;
+      --muet: #686d7e;
+      --or: #d6b65e;
+      --or-clair: #f3dc9a;
+      --or-fonce: #c99d3e;
+      --or-halo: rgba(214, 182, 94, 0.22);
+      --ok: #30d158;
+      --ok-fond: rgba(48, 209, 88, 0.14);
+      --ok-bord: rgba(48, 209, 88, 0.42);
+      --ko: #e0533f;
+      --ko-fond: rgba(224, 83, 63, 0.14);
+      --ko-bord: rgba(224, 83, 63, 0.44);
+      --info: #38bdf8;
+      --info-fond: rgba(56, 189, 248, 0.12);
+      --rayon: 16px;
+      --rayon-sm: 11px;
+      --flou: blur(18px);
+      --ombre-panneau: 0 18px 50px rgba(0, 0, 0, 0.55);
+      --ombre-scene: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.10);
+      --police: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="clair"] {
+      --noir: #e9ecf2;
+      --fond: #f2f3f6;
+      --fond-elev: #ffffff;
+      --panneau: rgba(255, 255, 255, 0.90);
+      --panneau-plein: rgba(255, 255, 255, 0.97);
+      --surface-douce: rgba(16, 18, 24, 0.045);
+      --surface-hover: rgba(16, 18, 24, 0.08);
+      --bord: rgba(16, 18, 24, 0.11);
+      --bord-fort: rgba(16, 18, 24, 0.21);
+      --texte: #16181d;
+      --texte-sec: #343844;
+      --gris: #5a6070;
+      --muet: #777d8e;
+      --or: #9e7418;
+      --or-clair: #7e5a0b;
+      --or-fonce: #b58823;
+      --or-halo: rgba(181, 136, 35, 0.18);
+      --ok: #199a3e;
+      --ok-fond: rgba(25, 154, 62, 0.12);
+      --ok-bord: rgba(25, 154, 62, 0.36);
+      --ko: #c93b27;
+      --ko-fond: rgba(201, 59, 39, 0.11);
+      --ko-bord: rgba(201, 59, 39, 0.36);
+      --info: #0284c7;
+      --info-fond: rgba(2, 132, 199, 0.10);
+      --ombre-panneau: 0 16px 42px rgba(15, 18, 28, 0.10);
+      --ombre-scene: 0 22px 55px rgba(15, 18, 28, 0.22), 0 0 0 1px rgba(16, 18, 24, 0.16);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: var(--police);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(62% 58% at 36% 48%, rgba(168, 42, 32, 0.10) 0%, rgba(214, 182, 94, 0.04) 45%, transparent 100%),
+        radial-gradient(50% 50% at 85% 15%, rgba(214, 182, 94, 0.05) 0%, transparent 75%),
+        var(--fond);
+      overflow-x: hidden;
+    }
+
+    :root[data-theme="clair"] body {
+      background:
+        radial-gradient(60% 55% at 35% 45%, rgba(214, 182, 94, 0.09) 0%, transparent 70%),
+        linear-gradient(180deg, #f6f7fa 0%, #eceef3 100%);
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--or);
+      outline-offset: 2px;
+    }
+
+    kbd {
+      display: inline-block;
+      border: 1px solid var(--bord-fort);
+      background: var(--surface-douce);
+      color: var(--texte-sec);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font: 650 11px/1.2 var(--police);
+      font-variant-numeric: tabular-nums;
+      vertical-align: baseline;
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR (.barre — Leuco3D Studio Header)
+       ========================================================================== */
+    header.barre {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: 58px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panneau);
+      -webkit-backdrop-filter: var(--flou);
+      backdrop-filter: var(--flou);
+      border-bottom: 1px solid var(--bord);
+    }
+
+    .marque-bloc {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .marque {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: 0;
+      padding: 4px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--texte);
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .marque:hover {
+      background: var(--surface-douce);
+    }
+
+    .marque-icone {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(140deg, rgba(243, 220, 154, 0.22), rgba(201, 157, 62, 0.08));
+      border: 1px solid rgba(214, 182, 94, 0.48);
+      display: grid;
+      place-items: center;
+      color: var(--or);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    :root:not([data-theme="clair"]) .marque-icone {
+      color: var(--or-clair);
+    }
+
+    .marque b {
+      color: var(--or);
+      font-weight: 800;
+    }
+
+    .badge-programme {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gris);
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Segmented Scene Tabs (Center) */
+    .scenes-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .scenes-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .onglet-scene {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--gris);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+
+    .onglet-scene:hover {
+      color: var(--texte);
+      background: var(--surface-douce);
+    }
+
+    .onglet-scene .num {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--texte-sec);
+      transition: background 0.16s, color 0.16s;
+    }
+
+    :root[data-theme="clair"] .onglet-scene .num {
+      background: rgba(16, 18, 24, 0.08);
+    }
+
+    .onglet-scene.actif {
+      background: linear-gradient(140deg, #f3dc9a, #c99d3e);
+      color: #0c0d10;
+      box-shadow: 0 2px 12px rgba(201, 157, 62, 0.32);
+    }
+
+    .onglet-scene.actif .num {
+      background: rgba(12, 13, 16, 0.18);
+      color: #0c0d10;
+    }
+
+    /* Mode Switcher & Utilities (Right) */
+    .outils-droite {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .modes-barre {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+    }
+
+    .btn-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--gris);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-mode:hover {
+      color: var(--texte);
+      background: var(--surface-douce);
+    }
+
+    .btn-mode.actif {
+      background: var(--texte);
+      color: var(--fond);
+      font-weight: 750;
+    }
+
+    .btn-mode svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-icone {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--bord);
+      background: var(--surface-douce);
+      color: var(--texte-sec);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.12s;
+    }
+
+    .btn-icone:hover {
+      border-color: var(--or);
+      color: var(--or);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-icone svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       MAIN 2-COLUMN WORKSPACE (16:9 Stage NEVER obstructed by side panel!)
+       ========================================================================== */
+    main.atelier {
+      flex: 1;
+      width: 100%;
+      max-width: 1760px;
+      margin: 0 auto;
+      padding: 14px 18px 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 376px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .col-scene {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Top Metadata Strip Above 16:9 Optical Viewport */
+    .entete-scene {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .entete-scene-gauche {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .tag-immunite {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--or);
+    }
+
+    .titre-scene-courante {
+      margin: 0;
+      font-size: clamp(17px, 1.5vw, 21px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--texte);
+    }
+
+    .meta-optique {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--gris);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .puce-optique {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      font-weight: 600;
+    }
+
+    .puce-optique i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       16:9 MICROSCOPY VIEWPORT (.cadre-scene)
+       ========================================================================== */
+    .cadre-scene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #07080a;
+      border-radius: var(--rayon);
+      overflow: hidden;
+      box-shadow: var(--ombre-scene);
+      user-select: none;
+      -webkit-user-select: none;
+      isolation: isolate;
+    }
+
+    /* Subtle optical microscope glass bezel highlight */
+    .cadre-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 0 42px rgba(0, 0, 0, 0.36);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .cadre-scene.cliquable {
+      cursor: pointer;
+    }
+
+    .cadre-scene.mode-pointe {
+      cursor: crosshair;
+    }
+
+    #img-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    #masque-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 0 7px var(--lueur-masque, rgba(243, 220, 154, 0.42)));
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Leader-Line Classroom Pins Overlay (Afficher tous les repères) */
+    .traits-reperes {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    .traits-reperes line {
+      stroke: rgba(243, 220, 154, 0.62);
+      stroke-width: 0.24;
+      stroke-dasharray: 0.7 0.45;
+      transition: stroke 0.15s, stroke-width 0.15s;
+    }
+
+    .traits-reperes line.actif {
+      stroke: #f3dc9a;
+      stroke-width: 0.42;
+      stroke-dasharray: none;
+    }
+
+    .traits-reperes circle {
+      fill: #f3dc9a;
+      stroke: #0c0d10;
+      stroke-width: 0.22;
+      transition: r 0.15s, fill 0.15s;
+    }
+
+    .traits-reperes circle.actif {
+      fill: #ffffff;
+      stroke: #d6b65e;
+      stroke-width: 0.35;
+    }
+
+    .calque-reperes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .epingle-repere {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(12, 13, 16, 0.84);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 220, 154, 0.40);
+      color: #f4f4f6;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
+    }
+
+    .epingle-repere::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f3dc9a;
+      flex-shrink: 0;
+    }
+
+    .epingle-repere:hover,
+    .epingle-repere.actif {
+      background: linear-gradient(140deg, #f3dc9a, #c99d3e);
+      color: #0c0d10;
+      border-color: #fff2c6;
+      transform: translate(-50%, -50%) scale(1.04);
+      z-index: 6;
+    }
+
+    .epingle-repere:hover::before,
+    .epingle-repere.actif::before {
+      background: #0c0d10;
+    }
+
+    /* Leuco3D Pulsing Target Ring (.qs-anneau) */
+    .qs-anneau {
+      z-index: 7;
+      pointer-events: none;
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      margin: -26px 0 0 -26px;
+      border: 2.5px solid #f3dc9a;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(214, 182, 94, 0.25), 0 0 26px rgba(243, 220, 154, 0.72);
+      animation: 1.25s ease-in-out infinite qs-anneau-pouls;
+    }
+
+    .qs-anneau::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+      background: #f3dc9a;
+      box-shadow: 0 0 10px #000;
+    }
+
+    @keyframes qs-anneau-pouls {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(0.72); }
+    }
+
+    /* Leuco3D Callout Pill Inside Stage (.qz-ici) */
+    .qz-ici {
+      z-index: 9;
+      pointer-events: none;
+      position: absolute;
+      white-space: nowrap;
+      color: #0c0d10;
+      background: linear-gradient(140deg, #f3dc9a, #c99d3e);
+      box-shadow: 0 0 0 1px #fff1c2, 0 10px 28px rgba(0, 0, 0, 0.72);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      transform: translate(-50%, calc(-100% - 30px));
+      animation: 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) pop-ici;
+    }
+
+    .qz-ici::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: #d2a94b;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .qz-ici.en-bas {
+      transform: translate(-50%, 30px);
+    }
+
+    .qz-ici.en-bas::after {
+      bottom: auto;
+      top: -5px;
+      background: #efd690;
+    }
+
+    @keyframes pop-ici {
+      0% { opacity: 0; transform: translate(-50%, calc(-100% - 16px)) scale(0.84); }
+    }
+
+    /* Optical Microscopy Scale Reticle (Bottom-Right of Stage) */
+    .echelle-optique {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(10, 11, 14, 0.72);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e6e8ef;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trait-echelle {
+      width: 44px;
+      height: 5px;
+      border-bottom: 2px solid #f3dc9a;
+      border-left: 1.5px solid #f3dc9a;
+      border-right: 1.5px solid #f3dc9a;
+    }
+
+    /* Nudges / Non-Penalizing Hint Toast on Stage */
+    .toast-scene {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(16, 17, 22, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(243, 220, 154, 0.45);
+      color: #f4f4f6;
+      font-size: 12.5px;
+      font-weight: 650;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      animation: 0.22s ease-out entree-douce;
+    }
+
+    /* ==========================================================================
+       EMBEDDED 16:9 CYCLES 3D VIDEO PLAYER (#lecteur-video)
+       ========================================================================== */
+    .lecteur-video {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      background: #07080a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lecteur-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #07080a;
+      display: block;
+    }
+
+    .barre-video-haut {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .barre-video-haut > * {
+      pointer-events: auto;
+    }
+
+    .groupe-video-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pilule-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 15, 19, 0.84);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f4f6;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .pilule-video:hover {
+      border-color: #f3dc9a;
+      background: rgba(28, 26, 22, 0.92);
+    }
+
+    .pilule-video.actif {
+      background: rgba(214, 182, 94, 0.24);
+      border-color: #f3dc9a;
+      color: #f3dc9a;
+    }
+
+    .pilule-video.retour-or {
+      background: linear-gradient(140deg, #f3dc9a, #c99d3e);
+      color: #0c0d10;
+      border: 0;
+      font-weight: 800;
+    }
+
+    .pilule-video.retour-or:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Graceful Video Fallback Notice (while Blender background render finishes) */
+    .video-secours {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(8, 9, 12, 0.62);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .carte-secours {
+      max-width: 440px;
+      text-align: center;
+      padding: 22px 24px;
+      border-radius: var(--rayon);
+      background: rgba(22, 23, 28, 0.94);
+      border: 1px solid rgba(214, 182, 94, 0.40);
+      color: #f4f4f6;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      display: grid;
+      gap: 10px;
+    }
+
+    .carte-secours h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #f3dc9a;
+    }
+
+    .carte-secours p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #c6c9d4;
+    }
+
+    .carte-secours .actions-secours {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       BOTTOM STAGE LEGEND & CLASSROOM PIN TOGGLE (.barre-legende)
+       ========================================================================== */
+    .barre-legende {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      background: var(--panneau);
+      -webkit-backdrop-filter: var(--flou);
+      backdrop-filter: var(--flou);
+      border: 1px solid var(--bord);
+      font-size: 12px;
+      color: var(--gris);
+    }
+
+    .astuces-clavier {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .astuces-clavier span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .coche-reperes-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--texte-sec);
+      font-weight: 650;
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .coche-reperes-label input {
+      accent-color: var(--or);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Floating Cursor Hover Tooltip (#survol.bulle) */
+    .bulle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(12, 13, 17, 0.93);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 220, 154, 0.42);
+      color: #f4f4f6;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .bulle .pt-or {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f3dc9a;
+      box-shadow: 0 0 8px #f3dc9a;
+      flex-shrink: 0;
+    }
+
+    .bulle small {
+      color: #a8acb8;
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    body.quiz-scene #survol {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       RIGHT PEDAGOGICAL SIDEBAR (aside.panneau-droit — Leuco3D Glass Cards)
+       ========================================================================== */
+    aside.panneau-droit {
+      position: sticky;
+      top: 72px;
+      max-height: calc(100dvh - 88px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .carte-verre {
+      background: var(--panneau);
+      -webkit-backdrop-filter: var(--flou);
+      backdrop-filter: var(--flou);
+      border: 1px solid var(--bord);
+      border-radius: var(--rayon);
+      padding: 18px;
+      box-shadow: var(--ombre-panneau);
+      animation: 0.24s ease-out entree-douce;
+    }
+
+    @keyframes entree-douce {
+      0% { opacity: 0; transform: translateY(7px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Structure Chips / Interactive Directory in Explorer Mode */
+    .sommaire-structures {
+      padding: 14px 16px;
+    }
+
+    .entete-sommaire {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .sur-titre {
+      color: var(--or);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .sous-compteur {
+      font-size: 11.5px;
+      color: var(--gris);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grille-structures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .puce-structure {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--bord);
+      background: var(--surface-douce);
+      color: var(--texte-sec);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s, background 0.14s, color 0.14s, transform 0.12s;
+    }
+
+    .puce-structure i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c, var(--or));
+      flex-shrink: 0;
+    }
+
+    .puce-structure:hover,
+    .puce-structure.survol {
+      border-color: var(--or);
+      background: var(--or-halo);
+      color: var(--texte);
+    }
+
+    .puce-structure.actif {
+      background: linear-gradient(140deg, rgba(243, 220, 154, 0.24), rgba(201, 157, 62, 0.14));
+      border-color: var(--or);
+      color: var(--texte);
+      box-shadow: inset 0 0 0 1px rgba(243, 220, 154, 0.24);
+    }
+
+    /* Detailed SVT Fiche (.fiche-svt) */
+    .fiche-svt {
+      display: grid;
+      gap: 12px;
+    }
+
+    .fiche-entete {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fiche-titre {
+      margin: 3px 0 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--texte);
+    }
+
+    .fiche-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-echelle,
+    .badge-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-echelle {
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      color: var(--texte-sec);
+    }
+
+    .badge-role {
+      background: var(--info-fond);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: var(--info);
+    }
+
+    .fd-resume {
+      margin: 0;
+      border-left: 3px solid var(--or);
+      background: var(--or-halo);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--texte);
+    }
+
+    .perles-fiche {
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .perles-fiche .pf-tete {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 7px;
+    }
+
+    .perles-fiche .pf-tete span {
+      color: var(--or);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .perles-fiche .pf-tete em {
+      color: var(--gris);
+      font-size: 11px;
+      font-style: normal;
+    }
+
+    .perles-fiche ul {
+      margin: 0;
+      padding-left: 17px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .perles-fiche li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--texte-sec);
+    }
+
+    .perles-fiche li::marker {
+      color: var(--or);
+    }
+
+    .synonymes-ligne {
+      font-size: 11.5px;
+      color: var(--gris);
+      line-height: 1.45;
+    }
+
+    .synonymes-ligne b {
+      color: var(--texte-sec);
+    }
+
+    /* Leuco3D Gold & Secondary Buttons */
+    .bouton-or {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 15px;
+      background: linear-gradient(140deg, #f3dc9a, #c99d3e);
+      color: #0c0d10;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.12s;
+      box-shadow: 0 6px 20px rgba(201, 157, 62, 0.25);
+    }
+
+    .bouton-or:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .bouton-or:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .bouton-secondaire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--bord-fort);
+      background: var(--surface-douce);
+      color: var(--texte);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .bouton-secondaire:hover:not(:disabled) {
+      border-color: var(--or);
+      background: var(--surface-hover);
+    }
+
+    .actions-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       LEUCO3D QUIZ SCENE PANEL (.qs-panneau — Authentic Visual Continuity)
+       ========================================================================== */
+    .qs-panneau-bloc {
+      display: grid;
+      gap: 13px;
+    }
+
+    .qs-panneau-bloc h2 {
+      letter-spacing: -0.025em;
+      margin: 2px 0 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .qs-panneau-bloc > p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--gris);
+    }
+
+    .qs-sur {
+      color: var(--or);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .qs-modes {
+      display: grid;
+      gap: 7px;
+    }
+
+    .qs-modes button {
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid var(--bord);
+      color: var(--texte);
+      background: var(--surface-douce);
+      border-radius: 12px;
+      gap: 3px;
+      padding: 10px 13px;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      display: grid;
+      position: relative;
+    }
+
+    .qs-modes button:hover {
+      border-color: var(--or);
+      background: var(--surface-hover);
+    }
+
+    .qs-modes button b {
+      font-size: 13.5px;
+      font-weight: 750;
+      padding-right: 54px;
+    }
+
+    .qs-modes button span {
+      color: var(--gris);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .qs-modes button i {
+      color: var(--or);
+      font-size: 12px;
+      font-style: normal;
+      letter-spacing: 1px;
+      position: absolute;
+      top: 10px;
+      right: 12px;
+    }
+
+    .qs-modes button.actif {
+      background: var(--or-halo);
+      border-color: var(--or);
+    }
+
+    .qs-tete {
+      color: var(--gris);
+      font-variant-numeric: tabular-nums;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 650;
+      display: flex;
+    }
+
+    .qs-score {
+      color: var(--or);
+      white-space: nowrap;
+      font-weight: 750;
+    }
+
+    :root:not([data-theme="clair"]) .qs-score {
+      color: var(--or-clair);
+    }
+
+    .qs-prog {
+      background: var(--surface-hover);
+      border-radius: 99px;
+      height: 5px;
+      overflow: hidden;
+    }
+
+    .qs-prog i {
+      background: linear-gradient(90deg, #c99d3e, #f3dc9a);
+      height: 100%;
+      transition: width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: block;
+    }
+
+    .qs-consigne-boite {
+      padding: 13px 14px;
+      border-radius: 13px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      display: grid;
+      gap: 6px;
+    }
+
+    .qs-nom {
+      letter-spacing: -0.02em;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--texte);
+    }
+
+    .qs-indice-texte {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--or);
+      margin: 2px 0 0;
+    }
+
+    :root:not([data-theme="clair"]) .qs-indice-texte {
+      color: var(--or-clair);
+    }
+
+    .qs-form {
+      gap: 8px;
+      display: flex;
+    }
+
+    .qs-saisie {
+      min-width: 0;
+      color: var(--texte);
+      background: var(--surface-douce);
+      border: 1px solid var(--bord-fort);
+      border-radius: 11px;
+      outline: none;
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .qs-saisie:focus {
+      border-color: var(--or);
+      box-shadow: 0 0 0 3px var(--or-halo);
+    }
+
+    .qs-saisie.ok {
+      border-color: var(--ok);
+    }
+
+    .qs-saisie.ko {
+      border-color: var(--ko);
+    }
+
+    .qs-ok {
+      border: 0;
+      border-radius: 11px;
+      padding: 0 15px;
+      background: var(--texte);
+      color: var(--fond);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .qs-actions {
+      flex-wrap: wrap;
+      gap: 8px;
+      display: flex;
+    }
+
+    .qs-actions .pilule-btn {
+      border: 1px solid var(--bord-fort);
+      color: var(--texte-sec);
+      cursor: pointer;
+      background: var(--surface-douce);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .qs-actions .pilule-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--or);
+      color: var(--texte);
+    }
+
+    .qs-actions .pilule-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .qs-suite.bouton-or {
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+
+    .qs-suite kbd {
+      color: #0c0d10;
+      background: rgba(0, 0, 0, 0.15);
+      border: 0;
+      font-weight: 750;
+    }
+
+    .qs-retour {
+      font-size: 13.5px;
+      line-height: 1.5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid;
+      animation: 0.2s ease-out entree-douce;
+    }
+
+    .qs-retour.ok {
+      background: var(--ok-fond);
+      border-color: var(--ok-bord);
+    }
+
+    .qs-retour.ko {
+      background: var(--ko-fond);
+      border-color: var(--ko-bord);
+    }
+
+    .qs-retour strong.titre-retour {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .qs-retour.ok strong.titre-retour {
+      color: var(--ok);
+    }
+
+    .qs-retour.ko strong.titre-retour {
+      color: var(--ko);
+    }
+
+    .qs-retour p {
+      margin: 4px 0 0;
+      font-size: 12.8px;
+      color: var(--texte-sec);
+    }
+
+    /* End-of-Quiz Summary (.qs-bilan) */
+    .qs-bilan {
+      text-align: center;
+      justify-items: center;
+      gap: 11px;
+      padding: 6px 0;
+      display: grid;
+    }
+
+    .qs-grand {
+      letter-spacing: -0.04em;
+      font-size: 52px;
+      font-weight: 850;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qs-grand small {
+      color: var(--gris);
+      font-size: 22px;
+      font-weight: 650;
+    }
+
+    .qs-etoiles {
+      color: var(--or);
+      letter-spacing: 4px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .qs-etoiles span.vide {
+      color: var(--bord-fort);
+    }
+
+    .bilan-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .bilan-stats div {
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+    }
+
+    .bilan-stats b {
+      display: block;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bilan-stats span {
+      font-size: 10.5px;
+      color: var(--gris);
+    }
+
+    .bilan-recap {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: 5px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .bilan-ligne {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color 0.14s;
+    }
+
+    .bilan-ligne:hover {
+      border-color: var(--or);
+    }
+
+    .bilan-ligne.rate {
+      border-color: var(--ko-bord);
+      background: var(--ko-fond);
+    }
+
+    .bilan-ligne em {
+      font-style: normal;
+      font-weight: 750;
+      font-size: 11.5px;
+    }
+
+    .bilan-ligne em.ok { color: var(--ok); }
+    .bilan-ligne em.ko { color: var(--ko); }
+
+    /* ==========================================================================
+       CONCEPTUAL SVT QCM MODE (🧠 Quiz Spécificité & Bilan SVT)
+       ========================================================================== */
+    .qcm-question {
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.42;
+      color: var(--texte);
+      margin: 2px 0 4px;
+    }
+
+    .qcm-contexte {
+      font-size: 12px;
+      color: var(--gris);
+      margin: 0 0 4px;
+    }
+
+    .qcm-options {
+      display: grid;
+      gap: 7px;
+    }
+
+    .qcm-choix {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--bord-fort);
+      background: var(--surface-douce);
+      color: var(--texte);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.42;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s, transform 0.1s;
+    }
+
+    .qcm-choix:hover:not(:disabled) {
+      border-color: var(--or);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .qcm-choix:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .qcm-lettre {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--bord-fort);
+      background: var(--surface-douce);
+      color: var(--gris);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .qcm-choix.bon {
+      opacity: 1;
+      border-color: var(--ok);
+      background: var(--ok-fond);
+    }
+
+    .qcm-choix.bon .qcm-lettre {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #08120a;
+    }
+
+    .qcm-choix.faux {
+      opacity: 1;
+      border-color: var(--ko);
+      background: var(--ko-fond);
+      animation: 0.28s ease-in-out secousse;
+    }
+
+    .qcm-choix.faux .qcm-lettre {
+      background: var(--ko);
+      border-color: var(--ko);
+      color: #fff;
+    }
+
+    @keyframes secousse {
+      20% { transform: translateX(-6px); }
+      50% { transform: translateX(5px); }
+      80% { transform: translateX(-3px); }
+    }
+
+    /* Guided Classroom Steps in Video Mode */
+    .etapes-animation {
+      display: grid;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .etape-anim {
+      display: flex;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-douce);
+      border: 1px solid var(--bord);
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: var(--texte-sec);
+    }
+
+    .etape-anim b.num-etape {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--or-halo);
+      border: 1px solid var(--or);
+      color: var(--or);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    :root:not([data-theme="clair"]) .etape-anim b.num-etape {
+      color: var(--or-clair);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Interactive Whiteboards, Laptops & Tablets)
+       ========================================================================== */
+    @media (max-width: 1290px) {
+      .badge-programme {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1220px) {
+      header.barre {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px 14px;
+      }
+      .marque-bloc {
+        margin-right: auto;
+      }
+      .scenes-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      main.atelier {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      aside.panneau-droit {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .badge-programme {
+        display: none;
+      }
+      .entete-scene {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .outils-droite {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .modes-barre {
+        max-width: 100%;
+        flex: 1;
+        justify-content: space-between;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .btn-mode {
+        padding: 5px 8px;
+      }
+      .btn-mode span {
+        font-size: 11px;
+      }
+      .modes-barre::-webkit-scrollbar {
+        display: none;
+      }
+      .astuces-clavier {
+        display: none;
+      }
+      .epingle-repere {
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      #survol {
+        display: none !important;
+      }
+      .qs-suite kbd {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======== TOP BAR (Leuco3D Dark Microscopy Studio) ======== -->
+  <header class="barre">
+    <div class="marque-bloc">
+      <button type="button" class="marque" id="btn-accueil" title="Revenir au mode Explorer">
+        <span class="marque-icone" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 18h8" />
+            <path d="M3 21h18" />
+            <path d="M14 21v-3a5 5 0 0 0 0-10h-1" />
+            <path d="M9 14h2" />
+            <path d="M9 11a2 2 0 0 1-2-2V5a2 2 0 0 1 4 0v4a2 2 0 0 1-2 2Z" />
+            <circle cx="10" cy="14" r="1" />
+          </svg>
+        </span>
+        <span><b>Leuco3D</b> · Immunité 3D</span>
+      </button>
+      <span class="badge-programme">SVT Cycle 4 · Collège</span>
+    </div>
+
+    <nav class="scenes-nav" aria-label="Sélection de la scène microscopique 3D">
+      <button type="button" class="onglet-scene actif" data-scene="scene1" aria-pressed="true">
+        <span class="num">1</span>
+        <span>Phagocytose</span>
+      </button>
+      <button type="button" class="onglet-scene" data-scene="scene2" aria-pressed="false">
+        <span class="num">2</span>
+        <span>LB &amp; Anticorps</span>
+      </button>
+      <button type="button" class="onglet-scene" data-scene="scene3" aria-pressed="false">
+        <span class="num">3</span>
+        <span>LT cytotoxiques</span>
+      </button>
+    </nav>
+
+    <div class="outils-droite">
+      <div class="modes-barre" role="tablist" aria-label="Mode pédagogique">
+        <button type="button" class="btn-mode actif" data-mode="explorer" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Explorer</span>
+        </button>
+        <button type="button" class="btn-mode" data-mode="video" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Animation 3D</span>
+        </button>
+        <button type="button" class="btn-mode" data-mode="quiz_scene" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+          <span>Quiz Scène</span>
+        </button>
+        <button type="button" class="btn-mode" data-mode="qcm" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Quiz Spécificité</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-icone" id="btn-son" aria-label="Activer ou couper les effets sonores" aria-pressed="true" title="Effets sonores (WebAudio)">
+        <svg id="ico-son-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="ico-son-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+
+      <button type="button" class="btn-icone" id="btn-theme" aria-label="Basculer entre thème sombre et thème clair" title="Thème sombre / clair">
+        <svg id="ico-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg id="ico-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======== MAIN 2-COLUMN WORKSPACE ======== -->
+  <main class="atelier">
+    <!-- LEFT COLUMN: Unobstructed 16:9 Cycles 3D Microscopy Stage -->
+    <section class="col-scene" aria-label="Scène microscopique 3D interactive">
+      <div class="entete-scene">
+        <div class="entete-scene-gauche">
+          <span class="tag-immunite" id="scene-surtitre">SCÈNE 1 · IMMUNITÉ INNÉE RAPIDE</span>
+          <h1 class="titre-scene-courante" id="scene-titre">Flux sanguin &amp; Phagocytose d'une bactérie</h1>
+        </div>
+        <div class="meta-optique">
+          <span class="puce-optique" id="statut-idmap"><i></i>Masques 3D actifs</span>
+        </div>
+      </div>
+
+      <div class="cadre-scene cliquable" id="cadre-scene">
+        <img id="img-scene" src="./assets/scene1_hero.png" alt="Rendu microscopique 3D Blender Cycles de la réaction immunitaire" draggable="false" />
+        <canvas id="masque-canvas" width="640" height="360" aria-hidden="true"></canvas>
+        <svg id="traits-reperes" class="traits-reperes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+        <div id="calque-reperes" class="calque-reperes" hidden></div>
+        <div id="qs-anneau" class="qs-anneau" aria-hidden="true" hidden></div>
+        <div id="qz-ici" class="qz-ici" aria-hidden="true" hidden></div>
+        <canvas id="fx-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+
+        <div class="echelle-optique" id="echelle-optique" aria-label="Échelle microscopique indicative">
+          <span class="trait-echelle" aria-hidden="true"></span>
+          <span id="texte-echelle">~ 5 µm</span>
+        </div>
+
+        <div id="toast-scene" class="toast-scene" role="status" aria-live="polite" hidden></div>
+
+        <!-- Embedded 16:9 Cycles 3D Video Player -->
+        <div id="lecteur-video" class="lecteur-video" hidden>
+          <div class="barre-video-haut">
+            <div class="groupe-video-actions">
+              <button type="button" class="pilule-video" id="btn-video-play">⏯ Pause / Lecture</button>
+              <button type="button" class="pilule-video" id="btn-video-ralenti" aria-pressed="false">🐢 Ralenti cours 0.5×</button>
+            </div>
+            <button type="button" class="pilule-video retour-or" id="btn-retour-cliquable">🔬 Repasser en vue cliquable</button>
+          </div>
+          <video id="video-scene" controls loop playsinline preload="metadata"></video>
+          <div id="video-secours" class="video-secours" hidden>
+            <div class="carte-secours">
+              <h3>Animation Cycles 3D en cours de finalisation</h3>
+              <p>Le fichier vidéo de cette scène est en cours de rendu ou absent du dossier local. L'exploration interactive 3D haute définition et tous les quiz sont immédiatement disponibles.</p>
+              <div class="actions-secours">
+                <button type="button" class="bouton-secondaire" id="btn-video-retry">🔄 Réessayer le chargement</button>
+                <button type="button" class="pilule-video retour-or" id="btn-secours-cliquable">🔬 Explorer la vue 3D cliquable</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Legend & Classroom Pin Toggle -->
+      <div class="barre-legende" id="barre-legende">
+        <div class="astuces-clavier" id="astuces-clavier">
+          <span><kbd>Survol</kbd> illuminer en 3D</span>
+          <span><kbd>Clic</kbd> fiche SVT</span>
+          <span><kbd>Espace</kbd> animation 3D</span>
+          <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> changer de scène</span>
+        </div>
+        <label class="coche-reperes-label" id="bloc-coche-reperes">
+          <input type="checkbox" id="coche-reperes" />
+          <span>Afficher tous les repères (épingles)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Docked Leuco3D Pedagogical Drawer / Quiz Panel -->
+    <aside class="panneau-droit" id="panneau-droit" aria-live="polite"></aside>
+  </main>
+
+  <!-- Floating Explorer Cursor Tooltip -->
+  <div id="survol" class="bulle" hidden>
+    <span class="pt-or"></span>
+    <span id="survol-nom">Structure</span>
+    <small id="survol-action">· Clic fiche</small>
+  </div>
+
+  <!-- Pixel-Exact RLE 3D Masks (100% Offline file:/// Compatible, Zero CORS Taint) -->
+  <script src="./assets/idmaps_data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. COMPLETE SVT SCIENTIFIC DATABASE & CURRICULUM QUIZ BANK
+         ======================================================================== */
+      const SCENES = {
+        scene1: {
+          id: "scene1",
+          num: 1,
+          onglet: "Phagocytose",
+          surtitre: "SCÈNE 1 · IMMUNITÉ INNÉE RAPIDE & NON SPÉCIFIQUE",
+          titre: "Flux sanguin & Phagocytose d'une bactérie",
+          image: "./assets/scene1_hero.png",
+          video: "./assets/scene1_video.mp4",
+          echelle: "~ 5 µm",
+          defautKey: "phagocyte",
+          resumeScene:
+            "Première ligne de défense cellulaire de l'organisme : dès l'entrée de micro-organismes, les phagocytes quittent les capillaires ou patrouillent pour capturer et digérer rapidement les bactéries, sans distinction d'espèce.",
+          etapesVideo: [
+            "Adhésion : le phagocyte entre au contact du bacille flagellé étranger sans reconnaissance spécifique préalable.",
+            "Absorption : la membrane du phagocyte émet des pseudopodes déformables qui enveloppent la bactérie.",
+            "Digestion : enfermée dans une vésicule (phagosome), la bactérie est digérée par les enzymes des lysosomes visibles près du noyau plurilobé."
+          ],
+          reperes: [
+            { key: "lymphocyte", dotX: 28.75, dotY: 30.0, labelX: 16.5, labelY: 11.5 },
+            { key: "hematie", dotX: 42.97, dotY: 18.89, labelX: 47.0, labelY: 8.5 },
+            { key: "plaquette", dotX: 41.09, dotY: 39.44, labelX: 20.0, labelY: 48.0 },
+            { key: "bacterie", dotX: 47.97, dotY: 55.83, labelX: 27.5, labelY: 82.0 },
+            { key: "phagocyte", dotX: 67.97, dotY: 51.94, labelX: 78.0, labelY: 18.0 },
+            { key: "paroi", dotX: 10.0, dotY: 85.83, labelX: 14.5, labelY: 92.5 }
+          ],
+          structures: {
+            phagocyte: {
+              nom: "Phagocyte",
+              court: "Phagocyte",
+              couleur: "#e8dfd5",
+              taille: "~ 14 µm",
+              categorie: "Immunité innée · Leucocyte",
+              quiz: true,
+              synonymes: ["macrophage", "granulocyte", "neutrophile", "leucocyte phagocytaire", "polynucleaire", "cellule phagocytaire"],
+              indice: "Grand leucocyte déformable à noyau plurilobé qui engloutit les micro-organismes grâce à ses pseudopodes.",
+              resume:
+                "Leucocyte déformable de l'immunité innée (~ 14 µm) reconnaissant sans spécificité les micro-organismes étrangers. Ses pseudopodes entourent la bactérie avant sa digestion intracellulaire.",
+              perles: [
+                "Réaction rapide, immédiate et non spécifique (efficace contre de très nombreux micro-organismes).",
+                "4 étapes clés de la phagocytose : adhésion → absorption (pseudopodes) → digestion (enzymes des lysosomes) → rejet des déchets.",
+                "On observe par transparence son noyau plurilobé violet et ses vésicules digestives (lysosomes)."
+              ]
+            },
+            bacterie: {
+              nom: "Bactérie (bacille flagellé)",
+              court: "Bactérie (bacille)",
+              couleur: "#9ed670",
+              taille: "~ 2 µm",
+              categorie: "Micro-organisme procaryote",
+              quiz: true,
+              synonymes: ["bacterie", "bacille", "bacille flagelle", "micro-organisme", "microorganisme", "pathogene"],
+              indice: "Micro-organisme allongé vert muni de flagelles locomoteurs, en train d'être capturé par les pseudopodes.",
+              resume:
+                "Micro-organisme unicellulaire sans noyau (procaryote, ~ 2 µm) muni de longs flagelles locomoteurs, ici immobilisé dans la coupe phagocytaire avant d'être digéré.",
+              perles: [
+                "Capable de se multiplier de façon autonome dans le milieu intérieur (infection extracellulaire).",
+                "Environ 7 fois plus petite que le phagocyte qui l'englobe.",
+                "Porte à sa surface des molécules étrangères reconnues comme du « non-soi »."
+              ]
+            },
+            lymphocyte: {
+              nom: "Lymphocyte circulant",
+              court: "Lymphocyte",
+              couleur: "#c9daf8",
+              taille: "~ 8 µm",
+              categorie: "Leucocyte · Patrouille sanguine",
+              quiz: true,
+              synonymes: ["lymphocyte", "globule blanc", "leucocyte"],
+              indice: "Globule blanc sphérique blanc-bleuté hérissé de fines microvillosités en haut à gauche.",
+              resume:
+                "Leucocyte sphérique (~ 8 µm) hérissé de fines microvillosités membranaires et doté d'un volumineux noyau rond, patrouillant dans la circulation sanguine et la lymphe.",
+              perles: [
+                "Acteur central de l'immunité adaptative (lymphocytes B et lymphocytes T).",
+                "Chaque clone de lymphocyte porte des récepteurs membranaires spécifiques d'un seul type d'antigène.",
+                "Se multiplie activement dans les ganglions lymphatiques lors d'une infection."
+              ]
+            },
+            hematie: {
+              nom: "Hématie (globule rouge)",
+              court: "Hématie (globule rouge)",
+              couleur: "#d93829",
+              taille: "~ 7,5 µm",
+              categorie: "Cellule sanguine · Transport O₂",
+              quiz: true,
+              synonymes: ["globule rouge", "hematie", "erythrocyte", "hematies", "globules rouges", "erythrocytes"],
+              indice: "Cellule rouge sans noyau en forme de disque biconcave transportant le dioxygène.",
+              resume:
+                "Cellule sanguine anucléée en disque biconcave (~ 7,5 µm) riche en hémoglobine rouge, assurant le transport du dioxygène (O₂) des poumons vers les organes.",
+              perles: [
+                "Cellule la plus abondante du sang (~ 5 millions par mm³), contre ~ 7 000 leucocytes par mm³.",
+                "Dépourvue de noyau et incapable de phagocytose : elle n'intervient pas dans la défense immunitaire."
+              ]
+            },
+            plaquette: {
+              nom: "Plaquette sanguine",
+              court: "Plaquette",
+              couleur: "#b8b4c2",
+              taille: "~ 2 µm",
+              categorie: "Coagulation sanguine",
+              quiz: false,
+              synonymes: ["plaquette", "thrombocyte", "plaquettes", "plaquettes sanguines"],
+              indice: "Très petit fragment cellulaire clair flottant dans le plasma sanguin.",
+              resume:
+                "Petit fragment cellulaire anucléé (~ 2 µm) issu de la moelle osseuse, circulant dans le plasma et indispensable à la coagulation sanguine pour stopper les saignements.",
+              perles: [
+                "Forme un caillot lors d'une brèche vasculaire, limitant aussi l'entrée de nouveaux micro-organismes au niveau d'une plaie."
+              ]
+            },
+            paroi: {
+              nom: "Paroi du vaisseau (endothélium)",
+              court: "Paroi du vaisseau",
+              couleur: "#b54935",
+              taille: "Veinule (~ 40 µm)",
+              categorie: "Tissu vasculaire · Explorer",
+              quiz: false,
+              synonymes: ["paroi", "endothelium", "vaisseau sanguin"],
+              indice: "Tapis cellulaire interne délimitant la lumière du vaisseau sanguin.",
+              resume:
+                "Tapis continu de cellules endothéliales pavimenteuses délimitant l'intérieur du vaisseau sanguin. Lors d'une réaction inflammatoire, les leucocytes peuvent traverser cette paroi (diapédèse) pour rejoindre un tissu infecté.",
+              perles: [
+                "La dilatation des capillaires sanguins explique la rougeur, la chaleur et le gonflement caractéristiques de l'inflammation."
+              ]
+            }
+          }
+        },
+
+        scene2: {
+          id: "scene2",
+          num: 2,
+          onglet: "Lymphocytes B & Anticorps",
+          surtitre: "SCÈNE 2 · IMMUNITÉ ADAPTATIVE À MÉDIATION HUMORALE",
+          titre: "Lymphocyte B, Anticorps & Spécificité antigénique",
+          image: "./assets/scene2_hero.png",
+          video: "./assets/scene2_video.mp4",
+          echelle: "~ 3 µm",
+          defautKey: "anticorps",
+          resumeScene:
+            "Démonstration visuelle de la spécificité antigène-anticorps : les anticorps anti-diphtériques en Y (à sites en triangle creux) agglutinent les bactéries diphtériques (à petits antigènes triangulaires), tandis que les bactéries tétaniques (à antigènes sphériques) restent libres.",
+          etapesVideo: [
+            "Sécrétion : le lymphocyte B activé (à gauche) libère dans le plasma des milliers d'anticorps circulants en forme de Y.",
+            "Complémentarité géométrique : les sites en triangle creux des anticorps s'emboîtent exactement sur les antigènes triangulaires des bactéries diphtériques.",
+            "Spécificité : les bactéries diphtériques sont immobilisées en complexe immun (agglutination), alors que les bactéries tétaniques violettes à droite ne sont pas reconnues."
+          ],
+          reperes: [
+            { key: "lymphocyte_b", dotX: 16.25, dotY: 43.89, labelX: 14.0, labelY: 13.5 },
+            { key: "anticorps", dotX: 30.0, dotY: 22.78, labelX: 33.0, labelY: 9.0 },
+            { key: "bacterie_diphterique", dotX: 51.88, dotY: 32.78, labelX: 57.0, labelY: 13.5 },
+            { key: "antigene_diphterique", dotX: 48.91, dotY: 55.83, labelX: 38.0, labelY: 88.0 },
+            { key: "hematie", dotX: 67.97, dotY: 57.78, labelX: 66.0, labelY: 88.0 },
+            { key: "bacterie_tetanique", dotX: 82.97, dotY: 32.78, labelX: 84.5, labelY: 13.5 },
+            { key: "antigene_tetanique", dotX: 80.0, dotY: 40.28, labelX: 86.0, labelY: 54.0 }
+          ],
+          structures: {
+            lymphocyte_b: {
+              nom: "Lymphocyte B",
+              court: "Lymphocyte B",
+              couleur: "#5da6d9",
+              taille: "~ 8 à 12 µm",
+              categorie: "Immunité adaptative · Producteur d'anticorps",
+              quiz: true,
+              synonymes: ["lb", "plasmocyte", "lymphocyte b secreteur", "lymphocytes b"],
+              indice: "Leucocyte sphérique bleu à gauche portant des anticorps membranaires et sécrétant des anticorps libres.",
+              resume:
+                "Leucocyte de l'immunité adaptative qui détecte un antigène spécifique grâce à ses anticorps membranaires, se multiplie puis se différencie en plasmocyte sécréteur libérant des milliers d'anticorps dans le sang.",
+              perles: [
+                "Tous les anticorps sécrétés par un lymphocyte B possèdent exactement le même site de fixation que ses récepteurs membranaires.",
+                "Un individu est dit séropositif pour un antigène donné lorsque son sang contient des anticorps spécifiques dirigés contre lui."
+              ]
+            },
+            anticorps: {
+              nom: "Anticorps anti-diphtériques",
+              court: "Anticorps (en Y)",
+              couleur: "#f0dfa8",
+              taille: "~ 10 nm (schématisé)",
+              categorie: "Molécule protéique · Immunoglobuline",
+              quiz: true,
+              synonymes: ["anticorps", "immunoglobuline", "anticorps anti-diphterique", "anticorps anti diphterique", "anticorps anti diphteriques", "immunoglobulines"],
+              indice: "Molécule jaune-ivoire en forme de Y dont les deux extrémités forment un triangle creux.",
+              resume:
+                "Molécules protéiques en forme de Y sécrétées dans le plasma par les lymphocytes B. Leurs deux extrémités possèdent chacune un site de fixation en triangle creux, strictement complémentaire de l'antigène diphtérique.",
+              perles: [
+                "Possédant 2 sites de fixation identiques, un anticorps relie deux bactéries entre elles : c'est l'agglutination (formation d'un complexe immun).",
+                "Les anticorps ne détruisent pas eux-mêmes la bactérie : ils la neutralisent et facilitent sa phagocytose par les phagocytes !"
+              ]
+            },
+            antigene_diphterique: {
+              nom: "Antigènes diphtériques",
+              court: "Antigènes diphtériques (▲)",
+              couleur: "#f2a463",
+              taille: "Échelle moléculaire",
+              categorie: "Marqueur du non-soi · Forme triangulaire",
+              quiz: true,
+              synonymes: ["antigene diphterique", "antigene", "petits triangles", "antigenes", "antigenes diphteriques"],
+              indice: "Petites molécules triangulaires orangées portées à la surface des bacilles verts et emboîtées dans les anticorps.",
+              resume:
+                "Molécules en forme de petits triangles portées à la surface des bactéries diphtériques. Reconnues comme étrangères à l'organisme (non-soi), leur forme s'emboîte par complémentarité dans le site en triangle creux des anticorps anti-diphtériques.",
+              perles: [
+                "Un antigène est toute molécule reconnue comme étrangère par le système immunitaire et déclenchant une réponse spécifique.",
+                "La complémentarité spatiale (modèle clé-serrure) explique l'action ultra-ciblée des anticorps."
+              ]
+            },
+            bacterie_diphterique: {
+              nom: "Bactéries diphtériques (agglutinées)",
+              court: "Bactéries diphtériques",
+              couleur: "#78bfa8",
+              taille: "~ 3 µm",
+              categorie: "Complexe immun · Neutralisées",
+              quiz: true,
+              synonymes: ["bacterie diphterique", "bacille diphterique", "corynebacterium diphtheriae", "bacteries diphteriques"],
+              indice: "Les trois bacilles verts au centre, immobilisés ensemble en amas par les anticorps en Y.",
+              resume:
+                "Bacilles responsables de la diphtérie (Corynebacterium diphtheriae), ici immobilisés et neutralisés en amas (agglutination) par les anticorps anti-diphtériques qui pontent leurs antigènes triangulaires.",
+              perles: [
+                "L'agglutination empêche la dispersion et la multiplication bactérienne.",
+                "Ce complexe immun (antigènes + anticorps) sera rapidement ingéré et digéré par des phagocytes (coopération cellulaire)."
+              ]
+            },
+            bacterie_tetanique: {
+              nom: "Bactéries tétaniques (non agglutinées)",
+              court: "Bactéries tétaniques",
+              couleur: "#a88cd9",
+              taille: "~ 4 µm",
+              categorie: "Témoin de spécificité · Libres",
+              quiz: true,
+              synonymes: ["bacterie tetanique", "bacille tetanique", "clostridium tetani", "bacteries tetaniques"],
+              indice: "Bacilles violets en forme de « baguette de tambour » à droite, restés libres sans anticorps fixés.",
+              resume:
+                "Bacilles du tétanos (Clostridium tetani) reconnaissables à leur forme en « baguette de tambour » (spore terminale). Leurs antigènes sphériques étant incompatibles avec les anticorps anti-diphtériques, elles restent libres et non agglutinées.",
+              perles: [
+                "Illustre l'expérience historique de Von Behring (1890) : un sérum anti-diphtérique ne protège pas contre le tétanos !",
+                "Pour neutraliser ces bactéries, l'organisme doit produire d'autres lymphocytes B sécrétant des anticorps anti-tétaniques (à sites creux arrondis)."
+              ]
+            },
+            antigene_tetanique: {
+              nom: "Antigènes tétaniques (non reconnus)",
+              court: "Antigènes tétaniques (●)",
+              couleur: "#e48ad4",
+              taille: "Échelle moléculaire",
+              categorie: "Marqueur du non-soi · Forme sphérique",
+              quiz: true,
+              synonymes: ["antigene tetanique", "antigenes tetaniques"],
+              indice: "Petites sphères roses à la surface des bactéries tétaniques violettes à droite.",
+              resume:
+                "Molécules sphériques portées par les bactéries tétaniques : leur géométrie ronde ne peut pas s'emboîter dans le site en triangle creux des anticorps anti-diphtériques.",
+              perles: [
+                "Preuve directe que la reconnaissance antigène-anticorps repose sur une complémentarité de forme moléculaire stricte."
+              ]
+            },
+            hematie: {
+              nom: "Hématies (globules rouges)",
+              court: "Hématies",
+              couleur: "#c93528",
+              taille: "~ 7,5 µm",
+              categorie: "Circulation sanguine",
+              quiz: false,
+              synonymes: ["globule rouge", "hematie", "erythrocyte", "hematies", "globules rouges"],
+              indice: "Disques rouges biconcaves circulant en arrière-plan dans le plasma.",
+              resume:
+                "Globules rouges transportant le dioxygène dans le plasma sanguin où circulent également les anticorps solubles.",
+              perles: [
+                "La fraction liquide du sang contenant les anticorps dissous est appelée plasma (ou sérum après coagulation)."
+              ]
+            },
+            paroi: {
+              nom: "Paroi du vaisseau (endothélium)",
+              court: "Paroi du vaisseau",
+              couleur: "#b54935",
+              taille: "Vaisseau sanguin",
+              categorie: "Tissu vasculaire · Explorer",
+              quiz: false,
+              synonymes: ["paroi", "endothelium", "vaisseau"],
+              indice: "Paroi interne du vaisseau sanguin.",
+              resume:
+                "Paroi interne du vaisseau sanguin dans lequel les anticorps sécrétés par les lymphocytes B circulent librement.",
+              perles: [
+                "Les anticorps agissent dans le milieu extracellulaire (sang, lymphe, mucus) : on parle de médiation humorale."
+              ]
+            }
+          }
+        },
+
+        scene3: {
+          id: "scene3",
+          num: 3,
+          onglet: "Lymphocytes T cytotoxiques",
+          surtitre: "SCÈNE 3 · IMMUNITÉ ADAPTATIVE À MÉDIATION CELLULAIRE",
+          titre: "Lymphocyte T cytotoxique & Destruction d'une cellule infectée",
+          image: "./assets/scene3_hero.png",
+          video: "./assets/scene3_video.mp4",
+          echelle: "~ 4 µm",
+          defautKey: "lymphocyte_t",
+          resumeScene:
+            "Lorsqu'un virus se multiplie à l'intérieur d'une cellule, les anticorps ne peuvent plus l'atteindre. Le lymphocyte T cytotoxique identifie par contact direct les antigènes viraux exposés par la cellule infectée, libère des perforines pour la détruire et épargne la cellule saine voisine.",
+          etapesVideo: [
+            "Séquence 1 — Reconnaissance par contact : le récepteur T du lymphocyte T cytotoxique bleu s'emboîte sur l'antigène viral de la cellule infectée violette.",
+            "Perforation (« baiser de la mort ») : le lymphocyte T libère des perforines qui percent de véritables pores circulaires dans la membrane de la cellule cible.",
+            "Séquence 2 — Vidange du cytoplasme : le contenu cytoplasmique s'écoule par les perforations ; la cellule infectée se dégonfle et se fragmente.",
+            "Disparition de la cellule détruite : la cellule infectée disparaît complètement (lyse), le lymphocyte T se détache et la cellule saine reste épargnée."
+          ],
+          reperes: [
+            { key: "cellule_saine", dotX: 12.97, dotY: 21.67, labelX: 14.5, labelY: 7.5 },
+            { key: "lymphocyte_t", dotX: 32.19, dotY: 47.78, labelX: 22.0, labelY: 86.0 },
+            { key: "hematie", dotX: 43.28, dotY: 25.0, labelX: 40.0, labelY: 9.0 },
+            { key: "antigene_viral", dotX: 56.25, dotY: 21.94, labelX: 55.0, labelY: 8.5 },
+            { key: "perforine", dotX: 49.06, dotY: 50.28, labelX: 49.0, labelY: 88.5 },
+            { key: "cellule_infectee", dotX: 66.56, dotY: 45.83, labelX: 76.0, labelY: 11.5 },
+            { key: "virus", dotX: 88.44, dotY: 49.44, labelX: 86.0, labelY: 86.0 }
+          ],
+          structures: {
+            lymphocyte_t: {
+              nom: "Lymphocyte T cytotoxique",
+              court: "Lymphocyte T (LTc)",
+              couleur: "#6fd1e8",
+              taille: "~ 9 µm",
+              categorie: "Immunité adaptative · Action par contact",
+              quiz: true,
+              synonymes: ["lymphocyte t", "lt", "ltc", "lymphocyte tueur", "lymphocytes t", "lymphocyte t tueur"],
+              indice: "Leucocyte sphérique bleu-cyan au centre-gauche reconnaissant la cellule infectée par contact direct.",
+              resume:
+                "Leucocyte de l'immunité adaptative cellulaire qui reconnaît par contact direct (grâce à son récepteur T membranaire) les cellules de l'organisme exposant un antigène viral spécifique, puis déclenche leur destruction.",
+              perles: [
+                "Agit obligatoirement par contact cellulaire direct (surnommé « le baiser de la mort »).",
+                "Sélectionné, multiplié dans les ganglions puis différencié en lymphocyte T cytotoxique (tueur) spécifique d'un seul antigène viral."
+              ]
+            },
+            cellule_infectee: {
+              nom: "Cellule infectée par un virus",
+              court: "Cellule infectée",
+              couleur: "#b695cf",
+              taille: "~ 15 µm",
+              categorie: "Cellule cible · En cours de lyse",
+              quiz: true,
+              synonymes: ["cellule infectee", "cellule cible", "cellule parasitee", "cellule hote infectee"],
+              indice: "Grande cellule violette perforée à droite laissant s'écouler son cytoplasme et libérant des virus.",
+              resume:
+                "Cellule hôte détournée par des virus qui s'y multiplient. Percée de pores circulaires par les perforines du lymphocyte T cytotoxique, elle subit une vidange de son cytoplasme, se dégonfle et disparaît totalement (lyse).",
+              perles: [
+                "Les pores membranaires provoquent la vidange du cytoplasme, l'éclatement puis la disparition complète de la cellule détruite.",
+                "Détruire cette cellule « usine à virus » stoppe la multiplication intracellulaire du pathogène."
+              ]
+            },
+            virus: {
+              nom: "Virus (virions)",
+              court: "Virus (virions)",
+              couleur: "#9fe378",
+              taille: "~ 100 nm (0,1 µm)",
+              categorie: "Parasite intracellulaire obligatoire",
+              quiz: true,
+              synonymes: ["virus", "virion", "particule virale", "virions"],
+              indice: "Petites particules géométriques vertes hérissées de spicules sur le bord droit de la cellule infectée.",
+              resume:
+                "Parasite intracellulaire obligatoire (~ 100 nm, capside géométrique icosaédrique hérissée de spicules) incapable de se multiplier seul : il doit pénétrer dans une cellule hôte et détourner sa machinerie.",
+              perles: [
+                "Tant qu'un virus est caché à l'intérieur d'une cellule, les anticorps circulants du plasma ne peuvent pas l'atteindre !",
+                "C'est pourquoi les lymphocytes T cytotoxiques sont indispensables contre les infections virales."
+              ]
+            },
+            antigene_viral: {
+              nom: "Antigènes viraux",
+              court: "Antigènes viraux (◆)",
+              couleur: "#d6f07a",
+              taille: "Échelle moléculaire",
+              categorie: "Signal d'infection membranaire",
+              quiz: true,
+              synonymes: ["antigene viral", "antigene", "antigenes viraux"],
+              indice: "Petits losanges vert-jaune exposés à la surface de la cellule infectée et reconnus par le récepteur T.",
+              resume:
+                "Fragments moléculaires du virus exposés à la surface membranaire de la cellule infectée (« drapeau d'alerte ») et reconnus par complémentarité par le récepteur du lymphocyte T cytotoxique.",
+              perles: [
+                "Permettent au système immunitaire de repérer de l'extérieur une cellule pourtant infectée de l'intérieur."
+              ]
+            },
+            perforine: {
+              nom: "Molécules cytolytiques (perforines)",
+              court: "Perforines",
+              couleur: "#ffe0a3",
+              taille: "Granules & pores membranaires",
+              categorie: "Arme chimique · Synapse immunologique",
+              quiz: true,
+              synonymes: ["perforine", "perforines", "granzymes", "molecules cytolytiques", "molecule cytolytique", "pore", "pores"],
+              indice: "Sphères lumineuses libérées entre le lymphocyte T et la cellule infectée, formant des pores circulaires dans sa membrane.",
+              resume:
+                "Molécules libérées par le lymphocyte T cytotoxique dans la zone de contact (synapse immunologique) : elles s'assemblent en pores circulaires dans la membrane de la cellule infectée, provoquant la vidange de son cytoplasme et sa destruction complète.",
+              perles: [
+                "Les pores percent la membrane cible : le cytoplasme s'écoule hors de la cellule infectée jusqu'à sa disparition.",
+                "Libérées uniquement dans la synapse de contact, elles détruisent la cible sans endommager les cellules saines voisines."
+              ]
+            },
+            cellule_saine: {
+              nom: "Cellule saine (épargnée)",
+              court: "Cellule saine",
+              couleur: "#8e6d73",
+              taille: "~ 12 µm",
+              categorie: "Soi non modifié · Épargnée",
+              quiz: true,
+              synonymes: ["cellule saine", "cellule normale", "cellule non infectee"],
+              indice: "Cellule lisse brun-mauve en haut à gauche, dépourvue d'antigènes viraux et intacte.",
+              resume:
+                "Cellule normale de l'organisme ne présentant aucun antigène viral à sa surface : le récepteur du lymphocyte T cytotoxique ne s'y fixe pas et l'épargne totalement.",
+              perles: [
+                "Démontre la spécificité rigoureuse de la réponse immunitaire cellulaire : seules les cellules infectées portant l'antigène reconnu sont détruites."
+              ]
+            },
+            hematie: {
+              nom: "Hématies (globules rouges)",
+              court: "Hématies",
+              couleur: "#c93528",
+              taille: "~ 7,5 µm",
+              categorie: "Circulation sanguine",
+              quiz: false,
+              synonymes: ["globule rouge", "hematie", "erythrocyte", "hematies"],
+              indice: "Globules rouges visibles en arrière-plan.",
+              resume:
+                "Globules rouges circulant dans la lumière vasculaire à proximité du tissu.",
+              perles: [
+                "Rappel : dépourvues de noyau, les hématies assurent le transport du dioxygène."
+              ]
+            },
+            paroi: {
+              nom: "Paroi tissulaire / vasculaire",
+              court: "Paroi vasculaire",
+              couleur: "#b54935",
+              taille: "Environnement tissulaire",
+              categorie: "Tissu · Explorer",
+              quiz: false,
+              synonymes: ["paroi", "endothelium", "tissu"],
+              indice: "Paroi cellulaire environnante.",
+              resume:
+                "Environnement vasculaire et tissulaire où patrouillent les lymphocytes T cytotoxiques à la recherche de cellules infectées.",
+              perles: [
+                "Les lymphocytes T quittent le sang pour inspecter directement les cellules des tissus infectés."
+              ]
+            }
+          }
+        }
+      };
+
+      /* Parcours Global 3 Scènes — 12 High-Value Structures Across All 3 Scenes */
+      const PARCOURS_3_SCENES = [
+        { scene: "scene1", key: "phagocyte" },
+        { scene: "scene1", key: "bacterie" },
+        { scene: "scene1", key: "hematie" },
+        { scene: "scene2", key: "lymphocyte_b" },
+        { scene: "scene2", key: "anticorps" },
+        { scene: "scene2", key: "antigene_diphterique" },
+        { scene: "scene2", key: "bacterie_diphterique" },
+        { scene: "scene2", key: "bacterie_tetanique" },
+        { scene: "scene3", key: "lymphocyte_t" },
+        { scene: "scene3", key: "cellule_infectee" },
+        { scene: "scene3", key: "perforine" },
+        { scene: "scene3", key: "cellule_saine" }
+      ];
+
+      /* 10 Conceptual SVT QCM Questions (Spécificité & Bilan Brevet / Collège) */
+      const QCM_BANK = [
+        {
+          scene: "scene2",
+          previewKeys: ["anticorps", "bacterie_tetanique"],
+          answerKeys: ["anticorps", "antigene_diphterique", "bacterie_diphterique"],
+          surtitre: "SPÉCIFICITÉ ANTIGÈNE-ANTICORPS",
+          question: "Dans la scène 2, pourquoi les anticorps en Y agglutinent-ils les bactéries diphtériques vertes mais laissent-ils libres les bactéries tétaniques violettes ?",
+          choix: [
+            "Parce que le site en triangle creux des anticorps est complémentaire uniquement des petits antigènes triangulaires diphtériques.",
+            "Parce que les bactéries tétaniques sont trop petites pour être touchées par des molécules du plasma.",
+            "Parce que les anticorps détruisent uniquement les virus et jamais les bactéries.",
+            "Parce que les globules rouges protègent les bactéries tétaniques à droite du vaisseau."
+          ],
+          bonne: 0,
+          explication:
+            "C'est la spécificité antigène-anticorps : le site de fixation en triangle creux de l'anticorps anti-diphtérique s'emboîte exactement sur l'antigène triangulaire diphtérique, mais ne peut pas fixer l'antigène sphérique tétanique."
+        },
+        {
+          scene: "scene2",
+          previewKeys: [],
+          answerKeys: ["lymphocyte_b", "anticorps"],
+          surtitre: "IMMUNITÉ ADAPTATIVE HUMORALE",
+          question: "Quelle cellule immunitaire reconnaît un antigène libre puis produit et sécrète dans le sang des milliers d'anticorps spécifiques ?",
+          choix: [
+            "L'hématie (globule rouge)",
+            "Le lymphocyte B (différencié en plasmocyte sécréteur)",
+            "Le lymphocyte T cytotoxique",
+            "La plaquette sanguine"
+          ],
+          bonne: 1,
+          explication:
+            "Après avoir reconnu son antigène spécifique grâce à ses anticorps membranaires, le lymphocyte B sélectionné se multiplie puis sécrète dans le plasma des anticorps solubles ayant exactement la même spécificité."
+        },
+        {
+          scene: "scene2",
+          previewKeys: ["bacterie_tetanique", "antigene_tetanique"],
+          answerKeys: ["bacterie_tetanique", "antigene_tetanique", "anticorps"],
+          surtitre: "EXPÉRIENCE HISTORIQUE DE BEHRING",
+          question: "On injecte à un animal le sérum (contenant des anticorps) d'un animal guéri de la diphtérie, puis la bactérie du tétanos. Que se passe-t-il ?",
+          choix: [
+            "L'animal survit car tous les anticorps neutralisent n'importe quelle bactérie.",
+            "L'animal ne survit pas au tétanos car les anticorps anti-diphtériques du sérum sont incapables de fixer les antigènes tétaniques.",
+            "Les anticorps anti-diphtériques changent de forme pour devenir sphériques.",
+            "Les hématies phagocytent immédiatement les bacilles tétaniques."
+          ],
+          bonne: 1,
+          explication:
+            "Cette expérience historique prouve la spécificité de l'immunité adaptative : les anticorps anti-diphtériques n'offrent aucune protection contre le bacille tétanique dont les antigènes ont une forme différente."
+        },
+        {
+          scene: "scene1",
+          previewKeys: ["phagocyte", "bacterie"],
+          answerKeys: ["phagocyte", "bacterie"],
+          surtitre: "COOPÉRATION IMMUNITAIRE",
+          question: "Les anticorps immobilisent les bactéries en formant un amas (complexe immun), mais ne les digèrent pas eux-mêmes. Comment ce complexe immun est-il éliminé ?",
+          choix: [
+            "Il s'évapore spontanément dans le plasma sanguin.",
+            "Il est capturé et digéré par des phagocytes : l'agglutination facilite la phagocytose.",
+            "Il est transporté vers les poumons par les globules rouges.",
+            "Il se transforme en cellules saines de la paroi du vaisseau."
+          ],
+          bonne: 1,
+          explication:
+            "Immunité adaptative et immunité innée coopèrent : en neutralisant et regroupant les bactéries (agglutination), les anticorps accélèrent et facilitent leur ingestion et leur digestion par les phagocytes !"
+        },
+        {
+          scene: "scene1",
+          previewKeys: ["phagocyte"],
+          answerKeys: ["phagocyte", "bacterie"],
+          surtitre: "IMMUNITÉ INNÉE · PHAGOCYTOSE",
+          question: "Quelles sont les caractéristiques exactes de la phagocytose observée dans la scène 1 ?",
+          choix: [
+            "Lente (plusieurs semaines) et strictement spécifique d'une seule espèce de bactérie.",
+            "Rapide, immédiate et non spécifique, réalisée par un leucocyte déformable émettant des pseudopodes.",
+            "Réalisée à distance sans aucun contact grâce aux anticorps des hématies.",
+            "Active uniquement après une vaccination préalable."
+          ],
+          bonne: 1,
+          explication:
+            "La phagocytose appartient à l'immunité innée : présente dès la naissance, elle intervient très rapidement sur le lieu de l'infection contre tous types d'intrus, en les englobant avec des pseudopodes avant digestion enzymatique."
+        },
+        {
+          scene: "scene3",
+          previewKeys: ["cellule_infectee", "virus"],
+          answerKeys: ["cellule_infectee", "virus"],
+          surtitre: "INFECTION VIRALE INTRACELLULAIRE",
+          question: "Pourquoi les anticorps circulants du plasma ne suffisent-ils pas à éliminer des virus qui se multiplient déjà à l'intérieur d'une cellule de l'organisme ?",
+          choix: [
+            "Parce que les anticorps sont des molécules extracellulaires qui ne pénètrent pas à l'intérieur des cellules infectées.",
+            "Parce que les virus sont mille fois plus gros que les phagocytes.",
+            "Parce que les virus ne possèdent aucune molécule antigénique.",
+            "Parce que les lymphocytes B disparaissent totalement lors d'une infection virale."
+          ],
+          bonne: 0,
+          explication:
+            "Les anticorps agissent uniquement dans les liquides extracellulaires (plasma, lymphe). Dès qu'un virus a pénétré dans une cellule hôte pour s'y répliquer, l'intervention des lymphocytes T cytotoxiques devient indispensable."
+        },
+        {
+          scene: "scene3",
+          previewKeys: ["lymphocyte_t", "cellule_infectee"],
+          answerKeys: ["lymphocyte_t", "antigene_viral", "perforine"],
+          surtitre: "MODE D'ACTION DU LYMPHOCYTE T",
+          question: "Comment le lymphocyte T cytotoxique détruit-il spécifiquement une cellule infectée par un virus (scène 3) ?",
+          choix: [
+            "En l'avalant tout entière par phagocytose grâce à de longs pseudopodes.",
+            "En envoyant des anticorps en Y à grande distance depuis les ganglions.",
+            "Par contact direct : après reconnaissance de l'antigène viral exposé, il libère des perforines qui provoquent la lyse et l'apoptose de la cellule infectée.",
+            "En transformant la cellule infectée en globule rouge."
+          ],
+          bonne: 2,
+          explication:
+            "Le lymphocyte T cytotoxique agit par contact membranaire direct (« baiser de la mort ») : son récepteur T reconnaît l'antigène viral présenté par la cellule infectée, déclenchant le largage local de perforines cytolytiques."
+        },
+        {
+          scene: "scene3",
+          previewKeys: ["cellule_saine", "lymphocyte_t"],
+          answerKeys: ["cellule_saine", "antigene_viral"],
+          surtitre: "PROTECTION DES CELLULES DU SOI",
+          question: "Dans la scène 3, pourquoi la cellule saine (en haut à gauche) est-elle totalement épargnée par le lymphocyte T cytotoxique ?",
+          choix: [
+            "Parce qu'elle n'expose aucun antigène viral à sa surface : le récepteur du lymphocyte T ne peut pas s'y fixer.",
+            "Parce qu'elle possède une carapace imperméable aux leucocytes.",
+            "Parce qu'elle sécrète des anticorps anti-lymphocytes T.",
+            "Parce qu'elle est déjà morte avant l'arrivée du lymphocyte T."
+          ],
+          bonne: 0,
+          explication:
+            "La réponse des lymphocytes T cytotoxiques est strictement spécifique : en l'absence d'antigène viral présenté à la surface de la cellule saine, aucune reconnaissance ni libération de perforines n'a lieu."
+        },
+        {
+          scene: "scene3",
+          previewKeys: ["virus"],
+          answerKeys: ["virus", "cellule_infectee"],
+          surtitre: "BACTÉRIE VS VIRUS",
+          question: "Quelle différence fondamentale distingue un virus (scène 3, ~ 100 nm) d'une bactérie (scènes 1 et 2, ~ 2 à 4 µm) ?",
+          choix: [
+            "Le virus est une grande cellule à noyau plurilobé, alors que la bactérie n'est pas vivante.",
+            "Le virus est un parasite intracellulaire obligatoire beaucoup plus petit, incapable de se multiplier sans détourner une cellule hôte.",
+            "Le virus circule uniquement attaché aux plaquettes sanguines.",
+            "Seules les bactéries portent des antigènes ; les virus n'en ont jamais."
+          ],
+          bonne: 1,
+          explication:
+            "Environ 20 à 40 fois plus petit qu'une bactérie, un virus n'est pas une cellule autonome : c'est un parasite intracellulaire obligatoire qui doit infecter une cellule hôte pour se répliquer."
+        },
+        {
+          scene: "scene2",
+          previewKeys: ["lymphocyte_b", "antigene_diphterique"],
+          answerKeys: ["lymphocyte_b", "anticorps", "antigene_diphterique"],
+          surtitre: "MÉMOIRE IMMUNITAIRE & VACCINATION",
+          question: "Le vaccin DTP contient des anatoxines (antigènes rendus inoffensifs) de la diphtérie et du tétanos. Pourquoi protège-t-il durablement contre ces deux maladies ?",
+          choix: [
+            "Il remplace tous les phagocytes du sang par des globules rouges.",
+            "Il entraîne la création de lymphocytes spécifiques mémoires (anti-diphtériques ET anti-tétaniques) permettant une réponse beaucoup plus rapide et massive lors d'un vrai contact.",
+            "Il laisse des antibiotiques actifs à vie dans les vaisseaux sanguins.",
+            "Il empêche toute bactérie d'entrer par une plaie cutanée."
+          ],
+          bonne: 1,
+          explication:
+            "La vaccination stimule sans danger la multiplication de lymphocytes B et T spécifiques de chaque antigène injecté et génère des lymphocytes mémoires : lors d'une infection réelle, la production d'anticorps et de LTc est immédiate et puissante !"
+        }
+      ];
+
+      /* ========================================================================
+         2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+         ======================================================================== */
+      const STORAGE_SCORES_KEY = "immunite3d_scores_v1";
+      const STORAGE_SON_KEY = "immunite3d-son";
+      const STORAGE_THEME_KEY = "immunite3d-theme";
+
+      const state = {
+        sceneId: "scene1",
+        mode: "explorer", // "explorer" | "video" | "quiz_scene" | "qcm"
+        selectedKey: "phagocyte",
+        hoverKey: null,
+        showPins: false,
+        soundEnabled: true,
+        videoSlow: false,
+        scores: {}, // e.g. { "scene1_pointe": { stars: 3, best: "4/4" }, ... }
+
+        /* Quiz Scène State */
+        qs: {
+          submode: "pointe", // "pointe" | "tape" | "parcours_pointe" | "parcours_tape"
+          active: false,
+          finished: false,
+          items: [], // [{ scene, key }]
+          index: 0,
+          score: 0,
+          streak: 0,
+          bestStreak: 0,
+          answered: false,
+          lastOk: false,
+          wrongClickedKey: null,
+          hintLevel: 0,
+          history: [] // [{ scene, key, nom, ok }]
+        },
+
+        /* Quiz Spécificité (QCM) State */
+        qcm: {
+          index: 0,
+          score: 0,
+          streak: 0,
+          bestStreak: 0,
+          answered: false,
+          chosenIndex: null,
+          finished: false,
+          history: []
+        }
+      };
+
+      try {
+        const savedScores = localStorage.getItem(STORAGE_SCORES_KEY);
+        if (savedScores) state.scores = JSON.parse(savedScores) || {};
+        if (localStorage.getItem(STORAGE_SON_KEY) === "0") state.soundEnabled = false;
+      } catch (e) {}
+
+      function saveScores() {
+        try {
+          localStorage.setItem(STORAGE_SCORES_KEY, JSON.stringify(state.scores));
+        } catch (e) {}
+      }
+
+      /* ========================================================================
+         3. WEBAUDIO MICRO-SYNTHESIZER (Zero External Audio Files)
+         ======================================================================== */
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type, gainVal, delaySec) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + (delaySec || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal || 0.06, now + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function sonClic() {
+        playTone(740, 0.045, "sine", 0.022, 0);
+      }
+
+      function sonSucces(streak) {
+        const mult = Math.pow(1.04, Math.min(streak || 0, 5));
+        playTone(523.25 * mult, 0.14, "triangle", 0.065, 0);
+        playTone(659.25 * mult, 0.16, "triangle", 0.065, 0.065);
+        playTone(783.99 * mult, 0.24, "sine", 0.075, 0.13);
+      }
+
+      function sonErreur() {
+        playTone(255, 0.14, "sine", 0.06, 0);
+        playTone(196, 0.22, "sine", 0.06, 0.09);
+      }
+
+      function sonVictoire() {
+        playTone(523.25, 0.13, "triangle", 0.065, 0);
+        playTone(659.25, 0.13, "triangle", 0.065, 0.08);
+        playTone(783.99, 0.15, "triangle", 0.07, 0.16);
+        playTone(1046.5, 0.34, "sine", 0.085, 0.24);
+      }
+
+      /* ========================================================================
+         4. RLE DECODING, 2PX CONTOUR PRECOMPUTATION & PIXEL-EXACT HIGHLIGHTER
+         ======================================================================== */
+      const decodedScenes = {};
+      const masqueCanvas = document.getElementById("masque-canvas");
+      const masqueCtx = masqueCanvas.getContext("2d");
+      const maskImageData = masqueCtx.createImageData(640, 360);
+      const maskBuf32 = new Uint32Array(maskImageData.data.buffer);
+
+      /* Detect CPU endianness once for ultra-fast Uint32 RGBA packing */
+      const IS_LITTLE_ENDIAN = (function () {
+        const b = new ArrayBuffer(4);
+        new Uint8Array(b)[0] = 0x0a;
+        return (new Uint32Array(b)[0] & 0xff) === 0x0a;
+      })();
+
+      function packRGBA(r, g, b, a) {
+        return IS_LITTLE_ENDIAN
+          ? ((a << 24) | (b << 16) | (g << 8) | r) >>> 0
+          : ((r << 24) | (g << 16) | (b << 8) | a) >>> 0;
+      }
+
+      function initIdMaps() {
+        const raw = window.IMMUNITE_IDMAPS;
+        const statutEl = document.getElementById("statut-idmap");
+        if (!raw) {
+          if (statutEl) statutEl.textContent = "Masques 3D non chargés";
+          return;
+        }
+
+        Object.keys(SCENES).forEach(function (sceneKey) {
+          const data = raw[sceneKey];
+          if (!data) return;
+          const w = data.width || 640;
+          const h = data.height || 360;
+          const total = w * h;
+          const grid = new Uint8Array(total);
+
+          /* 1. Decode RLE into flat 640×360 Uint8Array */
+          const rle = data.rle || [];
+          let ptr = 0;
+          for (let i = 0; i < rle.length; i += 2) {
+            const cid = rle[i];
+            const cnt = rle[i + 1];
+            const end = Math.min(total, ptr + cnt);
+            grid.fill(cid, ptr, end);
+            ptr = end;
+          }
+
+          /* 2. Build key<->id maps and per-object interior / 1px-edge / 2px-edge index arrays */
+          const idToKey = data.id_to_key || {};
+          const keyToId = {};
+          const bucketsFill = {};
+          const bucketsEdge1 = {};
+          const bucketsEdge2 = {};
+
+          Object.keys(idToKey).forEach(function (idStr) {
+            const cid = Number(idStr);
+            keyToId[idToKey[idStr]] = cid;
+            bucketsFill[cid] = [];
+            bucketsEdge1[cid] = [];
+            bucketsEdge2[cid] = [];
+          });
+
+          for (let y = 0; y < h; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const idx = row + x;
+              const cid = grid[idx];
+              if (cid === 0 || !bucketsFill[cid]) continue;
+
+              /* 4-neighbors (crisp core 1px contour) */
+              const e1 =
+                x === 0 || x === w - 1 || y === 0 || y === h - 1 ||
+                grid[idx - 1] !== cid ||
+                grid[idx + 1] !== cid ||
+                grid[idx - w] !== cid ||
+                grid[idx + w] !== cid;
+
+              if (e1) {
+                bucketsEdge1[cid].push(idx);
+              } else {
+                /* 8-neighbors & 2px radius (anti-aliased 2px golden contour) */
+                const e2 =
+                  grid[idx - w - 1] !== cid ||
+                  grid[idx - w + 1] !== cid ||
+                  grid[idx + w - 1] !== cid ||
+                  grid[idx + w + 1] !== cid ||
+                  (x >= 2 && grid[idx - 2] !== cid) ||
+                  (x < w - 2 && grid[idx + 2] !== cid) ||
+                  (y >= 2 && grid[idx - 2 * w] !== cid) ||
+                  (y < h - 2 && grid[idx + 2 * w] !== cid);
+
+                if (e2) {
+                  bucketsEdge2[cid].push(idx);
+                } else {
+                  bucketsFill[cid].push(idx);
+                }
+              }
+            }
+          }
+
+          const typedFill = {};
+          const typedEdge1 = {};
+          const typedEdge2 = {};
+          Object.keys(bucketsFill).forEach(function (cid) {
+            typedFill[cid] = new Int32Array(bucketsFill[cid]);
+            typedEdge1[cid] = new Int32Array(bucketsEdge1[cid]);
+            typedEdge2[cid] = new Int32Array(bucketsEdge2[cid]);
+          });
+
+          decodedScenes[sceneKey] = {
+            width: w,
+            height: h,
+            grid: grid,
+            idToKey: idToKey,
+            keyToId: keyToId,
+            anchors: data.anchors || {},
+            fill: typedFill,
+            edge1: typedEdge1,
+            edge2: typedEdge2
+          };
+        });
+      }
+
+      /* Smart Forgiving Molecular Hit-Testing (pickStructureAt) */
+      const HIGH_PRIORITY_SMALL = new Set([
+        "antigene_diphterique",
+        "antigene_tetanique",
+        "antigene_viral",
+        "perforine",
+        "plaquette"
+      ]);
+
+      const MED_PRIORITY_THIN = new Set([
+        "anticorps",
+        "bacterie",
+        "virus"
+      ]);
+
+      function pickStructureAt(sceneKey, gx, gy, forQuiz) {
+        const dec = decodedScenes[sceneKey];
+        if (!dec) return null;
+        const w = dec.width;
+        const h = dec.height;
+        const cx = Math.max(0, Math.min(w - 1, Math.round(gx)));
+        const cy = Math.max(0, Math.min(h - 1, Math.round(gy)));
+
+        const directCid = dec.grid[cy * w + cx];
+        const directKey = dec.idToKey[directCid] || null;
+
+        if (directKey && HIGH_PRIORITY_SMALL.has(directKey)) {
+          if (forQuiz && !SCENES[sceneKey].structures[directKey]?.quiz) {
+            /* Keep scanning if non-quiz small item like plaquette in quiz */
+          } else {
+            return directKey;
+          }
+        }
+
+        let bestSmallKey = null;
+        let bestSmallDist = 999;
+        let bestThinKey = null;
+        let bestThinDist = 999;
+        let bestAnyCellKey = null;
+        let bestAnyCellDist = 999;
+
+        const R = 6;
+        const yMin = Math.max(0, cy - R);
+        const yMax = Math.min(h - 1, cy + R);
+        const xMin = Math.max(0, cx - R);
+        const xMax = Math.min(w - 1, cx + R);
+
+        for (let y = yMin; y <= yMax; y++) {
+          const dy = y - cy;
+          const row = y * w;
+          for (let x = xMin; x <= xMax; x++) {
+            const dx = x - cx;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > R * R) continue;
+            const cid = dec.grid[row + x];
+            if (cid === 0) continue;
+            const k = dec.idToKey[cid];
+            if (!k || k === "paroi") continue;
+            if (forQuiz && !SCENES[sceneKey].structures[k]?.quiz) continue;
+
+            if (HIGH_PRIORITY_SMALL.has(k) && d2 < bestSmallDist) {
+              bestSmallDist = d2;
+              bestSmallKey = k;
+            } else if (MED_PRIORITY_THIN.has(k) && d2 < bestThinDist) {
+              bestThinDist = d2;
+              bestThinKey = k;
+            } else if (d2 < bestAnyCellDist) {
+              bestAnyCellDist = d2;
+              bestAnyCellKey = k;
+            }
+          }
+        }
+
+        const directIsBackground = !directKey || directKey === "paroi" || (forQuiz && !SCENES[sceneKey].structures[directKey]?.quiz);
+
+        /* When cursor is on vessel wall / empty lumen, forgive up to r <= 6 grid px (12px at 1280p) */
+        if (directIsBackground) {
+          if (bestSmallKey && bestSmallDist <= 36) return bestSmallKey;
+          if (bestThinKey && bestThinDist <= 36) return bestThinKey;
+          if (bestAnyCellKey && bestAnyCellDist <= 25) return bestAnyCellKey;
+          return directKey === "paroi" ? "paroi" : null;
+        }
+
+        return directKey;
+      }
+
+      /* High-Speed 640×360 Silhouette Overlay Renderer (Supports Pulsing Gold, Dim Voile, Ok & Error) */
+      let pulseRafId = null;
+
+      function paintStructure(dec, cid, fill32, edge2_32, edge1_32) {
+        const fArr = dec.fill[cid];
+        const e2Arr = dec.edge2[cid];
+        const e1Arr = dec.edge1[cid];
+        if (!fArr) return;
+        for (let i = 0; i < fArr.length; i++) maskBuf32[fArr[i]] = fill32;
+        for (let i = 0; i < e2Arr.length; i++) maskBuf32[e2Arr[i]] = edge2_32;
+        for (let i = 0; i < e1Arr.length; i++) maskBuf32[e1Arr[i]] = edge1_32;
+      }
+
+      function renderMaskOverlay(timestamp) {
+        const dec = decodedScenes[state.sceneId];
+        if (!dec || state.mode === "video") {
+          masqueCtx.clearRect(0, 0, 640, 360);
+          return;
+        }
+
+        const t = (timestamp || performance.now()) * 0.0042;
+        const pulse = 0.5 + 0.5 * Math.sin(t); // 0..1 smooth pulse
+
+        let needsLoop = false;
+        let useVoile = false;
+        const layers = []; // [{ key, style: 'hover' | 'cible' | 'ok' | 'erreur' | 'paroi_doux' }]
+
+        if (state.mode === "explorer") {
+          if (state.selectedKey && state.selectedKey !== "paroi") {
+            layers.push({ key: state.selectedKey, style: "selection" });
+          } else if (state.selectedKey === "paroi") {
+            layers.push({ key: "paroi", style: "paroi_doux" });
+          }
+          if (state.hoverKey && state.hoverKey !== state.selectedKey) {
+            if (state.hoverKey !== "paroi") {
+              layers.push({ key: state.hoverKey, style: "hover" });
+            }
+          }
+        } else if (state.mode === "quiz_scene" && state.qs.active && !state.qs.finished) {
+          const item = state.qs.items[state.qs.index];
+          const isTape = state.qs.submode === "tape" || state.qs.submode === "parcours_tape";
+
+          if (!state.qs.answered) {
+            if (isTape && item && item.scene === state.sceneId) {
+              useVoile = true;
+              needsLoop = true;
+              layers.push({ key: item.key, style: "cible" });
+            } else if (!isTape && state.hoverKey && state.hoverKey !== "paroi") {
+              layers.push({ key: state.hoverKey, style: "hover" });
+            }
+          } else if (item && item.scene === state.sceneId) {
+            if (state.qs.lastOk) {
+              layers.push({ key: item.key, style: "ok" });
+            } else {
+              needsLoop = true;
+              if (state.qs.wrongClickedKey && state.qs.wrongClickedKey !== item.key) {
+                layers.push({ key: state.qs.wrongClickedKey, style: "erreur" });
+              }
+              layers.push({ key: item.key, style: "cible" });
+            }
+          }
+        } else if (state.mode === "qcm" && !state.qcm.finished) {
+          const q = QCM_BANK[state.qcm.index];
+          if (q && q.scene === state.sceneId) {
+            if (!state.qcm.answered && q.previewKeys && q.previewKeys.length) {
+              needsLoop = true;
+              q.previewKeys.forEach(function (k) {
+                layers.push({ key: k, style: "cible" });
+              });
+            } else if (state.qcm.answered && q.answerKeys && q.answerKeys.length) {
+              const st = state.qcm.chosenIndex === q.bonne ? "ok" : "cible";
+              if (st === "cible") needsLoop = true;
+              q.answerKeys.forEach(function (k) {
+                layers.push({ key: k, style: st });
+              });
+            }
+          }
+        }
+
+        if (!useVoile && layers.length === 0) {
+          masqueCtx.clearRect(0, 0, 640, 360);
+          stopMaskPulse();
+          return;
+        }
+
+        /* Fill base buffer (transparent or soft dim voile in Tape-le) */
+        const base32 = useVoile ? packRGBA(8, 9, 13, 132) : 0;
+        maskBuf32.fill(base32);
+
+        /* Set matching CSS drop-shadow hue on canvas */
+        let glowCss = "rgba(243, 220, 154, 0.44)";
+
+        layers.forEach(function (layer) {
+          const cid = dec.keyToId[layer.key];
+          if (!cid) return;
+
+          if (layer.style === "hover") {
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(243, 220, 154, 52),
+              packRGBA(250, 228, 160, 195),
+              packRGBA(255, 238, 180, 246)
+            );
+          } else if (layer.style === "selection") {
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(214, 182, 94, 42),
+              packRGBA(243, 220, 154, 180),
+              packRGBA(255, 236, 175, 238)
+            );
+          } else if (layer.style === "paroi_doux") {
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(243, 220, 154, 18),
+              packRGBA(243, 220, 154, 90),
+              packRGBA(255, 232, 165, 145)
+            );
+          } else if (layer.style === "cible") {
+            const fillAlpha = Math.round(54 + 34 * pulse);
+            const edgeAlpha = Math.round(215 + 40 * pulse);
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(225, 190, 96, fillAlpha),
+              packRGBA(248, 225, 156, Math.round(edgeAlpha * 0.84)),
+              packRGBA(255, 241, 192, edgeAlpha)
+            );
+          } else if (layer.style === "ok") {
+            glowCss = "rgba(48, 209, 88, 0.50)";
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(48, 209, 88, 62),
+              packRGBA(72, 228, 110, 205),
+              packRGBA(135, 255, 165, 248)
+            );
+          } else if (layer.style === "erreur") {
+            glowCss = "rgba(224, 83, 63, 0.45)";
+            paintStructure(
+              dec,
+              cid,
+              packRGBA(224, 83, 63, 66),
+              packRGBA(238, 102, 82, 205),
+              packRGBA(255, 138, 120, 248)
+            );
+          }
+        });
+
+        masqueCanvas.style.setProperty("--lueur-masque", glowCss);
+        masqueCtx.putImageData(maskImageData, 0, 0);
+
+        if (needsLoop) {
+          startMaskPulse();
+        } else {
+          stopMaskPulse();
+        }
+      }
+
+      function startMaskPulse() {
+        if (pulseRafId !== null) return;
+        function tick(ts) {
+          pulseRafId = null;
+          renderMaskOverlay(ts);
+        }
+        pulseRafId = requestAnimationFrame(tick);
+      }
+
+      function stopMaskPulse() {
+        if (pulseRafId !== null) {
+          cancelAnimationFrame(pulseRafId);
+          pulseRafId = null;
+        }
+      }
+
+      function requestMaskRedraw() {
+        stopMaskPulse();
+        renderMaskOverlay(performance.now());
+      }
+
+      /* ========================================================================
+         5. GOLDEN PARTICLE BURST ENGINE (#fx-canvas)
+         ======================================================================== */
+      const fxCanvas = document.getElementById("fx-canvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let particles = [];
+      let shockwaves = [];
+      let fxRafId = null;
+
+      function triggerGoldenBurst(xPct, yPct) {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+        const cx = (xPct / 100) * fxCanvas.width;
+        const cy = (yPct / 100) * fxCanvas.height;
+        const palette = ["#fff5cc", "#f3dc9a", "#d6b65e", "#52e376", "#ffe7a0"];
+
+        shockwaves.push({ x: cx, y: cy, r: 10, maxR: 92, alpha: 0.9 });
+
+        for (let i = 0; i < 34; i++) {
+          const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25;
+          const speed = 2.2 + Math.random() * 6.4;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            size: 2.2 + Math.random() * 3.4,
+            color: palette[i % palette.length],
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.016
+          });
+        }
+
+        if (!fxRafId) animateFx();
+      }
+
+      function animateFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * 0.16;
+          sw.alpha -= 0.045;
+          if (sw.alpha <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.beginPath();
+          fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          fxCtx.strokeStyle = "rgba(243, 220, 154, " + sw.alpha.toFixed(3) + ")";
+          fxCtx.lineWidth = 2.6;
+          fxCtx.stroke();
+          fxCtx.restore();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.94;
+          p.vy = p.vy * 0.94 + 0.09;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fillStyle = p.color;
+          fxCtx.shadowColor = "#f3dc9a";
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        if (particles.length > 0 || shockwaves.length > 0) {
+          fxRafId = requestAnimationFrame(animateFx);
+        } else {
+          fxRafId = null;
+          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        }
+      }
+
+      /* ========================================================================
+         6. FUZZY FRENCH ACCENT & TYPO-TOLERANT MATCHING (Tape-le)
+         ======================================================================== */
+      function normalizeAnswer(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/œ/g, "oe")
+          .replace(/æ/g, "ae")
+          .replace(/['’\-_/(),.]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .replace(/^(le |la |les |l |un |une |des |du |de la )/, "")
+          .trim();
+      }
+
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        const m = a.length;
+        const n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+        const dp = new Array(n + 1);
+        for (let j = 0; j <= n; j++) dp[j] = j;
+        for (let i = 1; i <= m; i++) {
+          let prev = dp[0];
+          dp[0] = i;
+          for (let j = 1; j <= n; j++) {
+            const temp = dp[j];
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+            prev = temp;
+          }
+        }
+        return dp[n];
+      }
+
+      function checkTypedAnswer(userRaw, structure) {
+        const typed = normalizeAnswer(userRaw);
+        if (!typed || typed.length < 2) return { ok: false };
+
+        const candidates = [
+          structure.nom,
+          structure.nom.replace(/\s*\([^)]*\)/g, ""),
+          structure.court.replace(/\s*\([^)]*\)/g, "")
+        ].concat(structure.synonymes || []);
+
+        for (let i = 0; i < candidates.length; i++) {
+          const norm = normalizeAnswer(candidates[i]);
+          if (!norm) continue;
+          if (typed === norm) return { ok: true, exact: true };
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const norm = normalizeAnswer(candidates[i]);
+          if (!norm || norm.length < 4) continue;
+          const maxDist = Math.max(1, Math.floor(norm.length * 0.18));
+          if (levenshtein(typed, norm) <= maxDist) {
+            return { ok: true, exact: false };
+          }
+        }
+
+        return { ok: false };
+      }
+
+      function buildMaskedPattern(nom, level) {
+        const clean = nom.replace(/\s*\([^)]*\)/g, "").trim();
+        const chars = clean.split("");
+        return chars
+          .map(function (ch, idx) {
+            if (ch === " " || ch === "-") return ch === " " ? "   " : "-";
+            if (idx === 0) return ch.toUpperCase();
+            if (level >= 2 && idx % 2 === 0) return ch;
+            return "_";
+          })
+          .join(" ");
+      }
+
+      /* ========================================================================
+         7. STAGE & OVERLAY SYNCHRONIZATION (Pins, Target Ring, Video, Toast)
+         ======================================================================== */
+      const imgScene = document.getElementById("img-scene");
+      const cadreScene = document.getElementById("cadre-scene");
+      const traitsSvg = document.getElementById("traits-reperes");
+      const calqueReperes = document.getElementById("calque-reperes");
+      const qsAnneau = document.getElementById("qs-anneau");
+      const qzIci = document.getElementById("qz-ici");
+      const toastEl = document.getElementById("toast-scene");
+      const lecteurVideo = document.getElementById("lecteur-video");
+      const videoScene = document.getElementById("video-scene");
+      const videoSecours = document.getElementById("video-secours");
+      const survolEl = document.getElementById("survol");
+      const survolNom = document.getElementById("survol-nom");
+      const survolAction = document.getElementById("survol-action");
+      const panneauDroit = document.getElementById("panneau-droit");
+
+      let toastTimer = null;
+
+      function showStageToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 2800);
+      }
+
+      function updateTargetRing() {
+        qsAnneau.hidden = true;
+        qzIci.hidden = true;
+
+        if (state.mode === "quiz_scene" && state.qs.active && !state.qs.finished && state.qs.answered && !state.qs.lastOk) {
+          const item = state.qs.items[state.qs.index];
+          const dec = decodedScenes[state.sceneId];
+          if (item && item.scene === state.sceneId && dec && dec.anchors[item.key]) {
+            const anc = dec.anchors[item.key];
+            qsAnneau.style.left = anc.x_pct + "%";
+            qsAnneau.style.top = anc.y_pct + "%";
+            qsAnneau.hidden = false;
+
+            const st = SCENES[item.scene].structures[item.key];
+            qzIci.textContent = st.court;
+            qzIci.style.left = Math.min(86, Math.max(14, anc.x_pct)) + "%";
+            qzIci.style.top = anc.y_pct + "%";
+            qzIci.classList.toggle("en-bas", anc.y_pct < 20);
+            qzIci.hidden = false;
+          }
+        }
+      }
+
+      function renderClassroomPins() {
+        const visible = state.mode === "explorer" && state.showPins;
+        traitsSvg.hidden = !visible;
+        calqueReperes.hidden = !visible;
+        if (!visible) return;
+
+        const sc = SCENES[state.sceneId];
+        let svgHtml = "";
+        let pinsHtml = "";
+
+        sc.reperes.forEach(function (rep) {
+          const st = sc.structures[rep.key];
+          if (!st) return;
+          const isActif = state.selectedKey === rep.key || state.hoverKey === rep.key;
+          const cls = isActif ? "actif" : "";
+          svgHtml +=
+            '<line data-pin-line="' + rep.key + '" class="' + cls + '" x1="' + rep.dotX + '" y1="' + rep.dotY + '" x2="' + rep.labelX + '" y2="' + rep.labelY + '" />' +
+            '<circle data-pin-dot="' + rep.key + '" class="' + cls + '" cx="' + rep.dotX + '" cy="' + rep.dotY + '" r="0.65" />';
+          pinsHtml +=
+            '<button type="button" class="epingle-repere ' + cls + '" data-pin-key="' + rep.key + '" style="left:' + rep.labelX + '%;top:' + rep.labelY + '%">' +
+            escapeHtml(st.court) +
+            "</button>";
+        });
+
+        traitsSvg.innerHTML = svgHtml;
+        calqueReperes.innerHTML = pinsHtml;
+
+        calqueReperes.querySelectorAll("[data-pin-key]").forEach(function (btn) {
+          const k = btn.getAttribute("data-pin-key");
+          btn.addEventListener("mouseenter", function () {
+            state.hoverKey = k;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+          });
+          btn.addEventListener("mouseleave", function () {
+            state.hoverKey = null;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+          });
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            sonClic();
+            state.selectedKey = k;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+            renderRightPanel();
+          });
+        });
+      }
+
+      function syncPinActiveClasses() {
+        if (calqueReperes.hidden) return;
+        const activeSet = new Set([state.selectedKey, state.hoverKey].filter(Boolean));
+        calqueReperes.querySelectorAll("[data-pin-key]").forEach(function (el) {
+          el.classList.toggle("actif", activeSet.has(el.getAttribute("data-pin-key")));
+        });
+        traitsSvg.querySelectorAll("[data-pin-line]").forEach(function (el) {
+          el.classList.toggle("actif", activeSet.has(el.getAttribute("data-pin-line")));
+        });
+        traitsSvg.querySelectorAll("[data-pin-dot]").forEach(function (el) {
+          el.classList.toggle("actif", activeSet.has(el.getAttribute("data-pin-dot")));
+        });
+      }
+
+      function syncVideoPlayer() {
+        if (state.mode !== "video") {
+          lecteurVideo.hidden = true;
+          try {
+            videoScene.pause();
+          } catch (e) {}
+          return;
+        }
+
+        const sc = SCENES[state.sceneId];
+        lecteurVideo.hidden = false;
+        videoSecours.hidden = true;
+        videoScene.hidden = false;
+
+        /* Always reload fresh path so background-rendered MP4s work immediately once finished */
+        videoScene.src = sc.video;
+        videoScene.playbackRate = state.videoSlow ? 0.5 : 1.0;
+        const playPromise = videoScene.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
+
+      videoScene.addEventListener("loadedmetadata", function () {
+        videoSecours.hidden = true;
+        videoScene.hidden = false;
+        videoScene.playbackRate = state.videoSlow ? 0.5 : 1.0;
+      });
+
+      videoScene.addEventListener("error", function () {
+        videoScene.hidden = true;
+        videoSecours.hidden = false;
+      });
+
+      function updateStageHeaderAndControls() {
+        const sc = SCENES[state.sceneId];
+        document.getElementById("scene-surtitre").textContent = sc.surtitre;
+        document.getElementById("scene-titre").textContent = sc.titre;
+        document.getElementById("texte-echelle").textContent = sc.echelle;
+        if (imgScene.getAttribute("src") !== sc.image) {
+          imgScene.setAttribute("src", sc.image);
+        }
+
+        /* Scene tabs active state */
+        document.querySelectorAll(".onglet-scene").forEach(function (btn) {
+          const on = btn.getAttribute("data-scene") === state.sceneId;
+          btn.classList.toggle("actif", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+
+        /* Mode tabs active state */
+        document.querySelectorAll(".btn-mode").forEach(function (btn) {
+          const on = btn.getAttribute("data-mode") === state.mode;
+          btn.classList.toggle("actif", on);
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+        });
+
+        const isQuiz = state.mode === "quiz_scene" || state.mode === "qcm";
+        document.body.classList.toggle("quiz-scene", isQuiz);
+
+        const isPointeActive =
+          state.mode === "quiz_scene" &&
+          state.qs.active &&
+          !state.qs.finished &&
+          !state.qs.answered &&
+          (state.qs.submode === "pointe" || state.qs.submode === "parcours_pointe");
+
+        cadreScene.classList.toggle("mode-pointe", isPointeActive);
+        cadreScene.classList.toggle("cliquable", state.mode === "explorer" || isPointeActive);
+
+        /* Show pin checkbox only in Explorer mode */
+        const blocCoche = document.getElementById("bloc-coche-reperes");
+        if (blocCoche) blocCoche.hidden = state.mode !== "explorer";
+
+        renderClassroomPins();
+        updateTargetRing();
+        syncVideoPlayer();
+        requestMaskRedraw();
+      }
+
+      /* ========================================================================
+         8. RIGHT PANEL RENDERERS (Explorer / Animation / Quiz Scène / QCM)
+         ======================================================================== */
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function starsHtml(stars) {
+        const n = Math.max(0, Math.min(3, stars || 0));
+        let out = "";
+        for (let i = 0; i < 3; i++) {
+          out += i < n ? "★" : '<span class="vide">★</span>';
+        }
+        return out;
+      }
+
+      function starsBadgeText(recordKey) {
+        const rec = state.scores[recordKey];
+        if (!rec) return "☆☆☆";
+        return "★".repeat(rec.stars) + "☆".repeat(3 - rec.stars);
+      }
+
+      function renderRightPanel() {
+        if (state.mode === "explorer") {
+          renderExplorerPanel();
+        } else if (state.mode === "video") {
+          renderVideoPanel();
+        } else if (state.mode === "quiz_scene") {
+          renderQuizScenePanel();
+        } else if (state.mode === "qcm") {
+          renderQcmPanel();
+        }
+      }
+
+      /* -------- A. EXPLORER PANEL -------- */
+      function renderExplorerPanel() {
+        const sc = SCENES[state.sceneId];
+        const keys = Object.keys(sc.structures);
+        if (!state.selectedKey || !sc.structures[state.selectedKey]) {
+          state.selectedKey = sc.defautKey;
+        }
+        const st = sc.structures[state.selectedKey];
+
+        const chipsHtml = keys
+          .map(function (k) {
+            const item = sc.structures[k];
+            const cls = state.selectedKey === k ? "puce-structure actif" : "puce-structure";
+            return (
+              '<button type="button" class="' + cls + '" data-struct-key="' + k + '" style="--c:' + item.couleur + '">' +
+              "<i></i><span>" + escapeHtml(item.court) + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        const perlesHtml = (st.perles || [])
+          .map(function (p) {
+            return "<li>" + escapeHtml(p) + "</li>";
+          })
+          .join("");
+
+        const synText = (st.synonymes || []).slice(0, 4).join(", ");
+
+        panneauDroit.innerHTML =
+          '<div class="carte-verre sommaire-structures">' +
+          '  <div class="entete-sommaire">' +
+          '    <span class="sur-titre">Structures 3D de la scène</span>' +
+          '    <span class="sous-compteur">' + keys.length + " éléments</span>" +
+          "  </div>" +
+          '  <div class="grille-structures">' + chipsHtml + "</div>" +
+          "</div>" +
+          '<article class="carte-verre fiche-svt">' +
+          '  <div class="fiche-entete">' +
+          "    <div>" +
+          '      <span class="sur-titre">' + escapeHtml(st.categorie) + "</span>" +
+          '      <h2 class="fiche-titre">' + escapeHtml(st.nom) + "</h2>" +
+          "    </div>" +
+          "  </div>" +
+          '  <div class="fiche-badges">' +
+          '    <span class="badge-echelle">Échelle : ' + escapeHtml(st.taille) + "</span>" +
+          (st.quiz ? '<span class="badge-role">Au programme des Quiz</span>' : '<span class="badge-echelle">Contexte anatomique</span>') +
+          "  </div>" +
+          '  <p class="fd-resume">' + escapeHtml(st.resume) + "</p>" +
+          '  <div class="perles-fiche">' +
+          '    <div class="pf-tete"><span>À retenir en SVT</span><em>Brevet · Collège</em></div>' +
+          "    <ul>" + perlesHtml + "</ul>" +
+          "  </div>" +
+          (synText
+            ? '  <div class="synonymes-ligne"><b>Termes acceptés au quiz :</b> ' + escapeHtml(synText) + "</div>"
+            : "") +
+          '  <div class="actions-duo">' +
+          '    <button type="button" class="bouton-secondaire" id="fiche-btn-video">🎬 Animation 3D</button>' +
+          '    <button type="button" class="bouton-or" id="fiche-btn-quiz">🎯 Quiz sur la scène</button>' +
+          "  </div>" +
+          "</article>";
+
+        panneauDroit.querySelectorAll("[data-struct-key]").forEach(function (btn) {
+          const k = btn.getAttribute("data-struct-key");
+          btn.addEventListener("mouseenter", function () {
+            state.hoverKey = k;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+          });
+          btn.addEventListener("mouseleave", function () {
+            state.hoverKey = null;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+          });
+          btn.addEventListener("click", function () {
+            sonClic();
+            state.selectedKey = k;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+            renderExplorerPanel();
+          });
+        });
+
+        document.getElementById("fiche-btn-video").addEventListener("click", function () {
+          sonClic();
+          setMode("video");
+        });
+        document.getElementById("fiche-btn-quiz").addEventListener("click", function () {
+          sonClic();
+          setMode("quiz_scene");
+        });
+      }
+
+      /* -------- B. ANIMATION 3D GUIDED OBSERVATION PANEL -------- */
+      function renderVideoPanel() {
+        const sc = SCENES[state.sceneId];
+        const stepsHtml = sc.etapesVideo
+          .map(function (txt, idx) {
+            return (
+              '<div class="etape-anim">' +
+              '  <b class="num-etape">' + (idx + 1) + "</b>" +
+              "  <span>" + escapeHtml(txt) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        panneauDroit.innerHTML =
+          '<div class="carte-verre fiche-svt">' +
+          '  <div>' +
+          '    <span class="sur-titre">Animation Cycles 3D · Observation guidée</span>' +
+          '    <h2 class="fiche-titre">' + escapeHtml(sc.onglet) + "</h2>" +
+          "  </div>" +
+          '  <p class="fd-resume">' + escapeHtml(sc.resumeScene) + "</p>" +
+          '  <div class="etapes-animation">' + stepsHtml + "</div>" +
+          '  <div class="actions-duo">' +
+          '    <button type="button" class="bouton-secondaire" id="pan-btn-ralenti">' +
+          (state.videoSlow ? "▶ Vitesse 1× normale" : "🐢 Ralenti cours 0.5×") +
+          "</button>" +
+          '    <button type="button" class="bouton-or" id="pan-btn-explorer">🔬 Vue 3D cliquable</button>' +
+          "  </div>" +
+          "</div>";
+
+        document.getElementById("pan-btn-ralenti").addEventListener("click", function () {
+          toggleVideoSlow();
+          renderVideoPanel();
+        });
+        document.getElementById("pan-btn-explorer").addEventListener("click", function () {
+          sonClic();
+          setMode("explorer");
+        });
+      }
+
+      /* -------- C. QUIZ SCÈNE PANEL (Pointe-le / Tape-le / Parcours 3 Scènes) -------- */
+      function buildQuizItems(submode) {
+        if (submode === "parcours_pointe" || submode === "parcours_tape") {
+          return shuffleArray(PARCOURS_3_SCENES.slice());
+        }
+        const sc = SCENES[state.sceneId];
+        const list = Object.keys(sc.structures)
+          .filter(function (k) {
+            return sc.structures[k].quiz;
+          })
+          .map(function (k) {
+            return { scene: state.sceneId, key: k };
+          });
+        return shuffleArray(list);
+      }
+
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function startQuizScene(submode) {
+        state.qs.submode = submode;
+        state.qs.items = buildQuizItems(submode);
+        state.qs.index = 0;
+        state.qs.score = 0;
+        state.qs.streak = 0;
+        state.qs.bestStreak = 0;
+        state.qs.answered = false;
+        state.qs.lastOk = false;
+        state.qs.wrongClickedKey = null;
+        state.qs.hintLevel = 0;
+        state.qs.history = [];
+        state.qs.active = true;
+        state.qs.finished = false;
+
+        syncQuizItemScene();
+        updateStageHeaderAndControls();
+        renderQuizScenePanel();
+      }
+
+      function syncQuizItemScene() {
+        const item = state.qs.items[state.qs.index];
+        if (item && item.scene !== state.sceneId) {
+          state.sceneId = item.scene;
+        }
+      }
+
+      function getQuizRecordKey(submode) {
+        if (submode === "parcours_pointe" || submode === "parcours_tape") {
+          return "global_" + submode;
+        }
+        return state.sceneId + "_" + submode;
+      }
+
+      function finishQuizScene() {
+        state.qs.finished = true;
+        const total = state.qs.items.length || 1;
+        const ratio = state.qs.score / total;
+        const stars = ratio >= 0.95 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.4 ? 1 : 0;
+
+        const recKey = getQuizRecordKey(state.qs.submode);
+        const prev = state.scores[recKey];
+        if (!prev || stars >= prev.stars) {
+          state.scores[recKey] = {
+            stars: Math.max(stars, prev ? prev.stars : 0),
+            best: state.qs.score + "/" + total
+          };
+          saveScores();
+        }
+
+        if (stars >= 2) sonVictoire();
+        updateStageHeaderAndControls();
+        renderQuizScenePanel();
+      }
+
+      function nextQuizSceneQuestion() {
+        if (!state.qs.active) return;
+        if (state.qs.index + 1 >= state.qs.items.length) {
+          finishQuizScene();
+          return;
+        }
+        state.qs.index++;
+        state.qs.answered = false;
+        state.qs.lastOk = false;
+        state.qs.wrongClickedKey = null;
+        state.qs.hintLevel = 0;
+        state.hoverKey = null;
+        syncQuizItemScene();
+        updateStageHeaderAndControls();
+        renderQuizScenePanel();
+      }
+
+      function handlePointeClick(clickedKey) {
+        if (state.qs.answered || state.qs.finished) return;
+        const item = state.qs.items[state.qs.index];
+        if (!item) return;
+
+        /* Ignore accidental background vessel wall (paroi) or empty lumen clicks without penalty */
+        if (!clickedKey || clickedKey === "paroi" || !SCENES[state.sceneId].structures[clickedKey]?.quiz) {
+          showStageToast("Paroi du vaisseau en arrière-plan — clique sur une cellule, une bactérie, un virus ou une molécule !");
+          return;
+        }
+
+        state.qs.answered = true;
+        const targetStruct = SCENES[item.scene].structures[item.key];
+        const dec = decodedScenes[state.sceneId];
+        const anc = dec && dec.anchors[item.key];
+
+        if (clickedKey === item.key) {
+          state.qs.lastOk = true;
+          state.qs.score++;
+          state.qs.streak++;
+          state.qs.bestStreak = Math.max(state.qs.bestStreak, state.qs.streak);
+          state.qs.history.push({ scene: item.scene, key: item.key, nom: targetStruct.court, ok: true });
+          sonSucces(state.qs.streak);
+          if (anc) triggerGoldenBurst(anc.x_pct, anc.y_pct);
+        } else {
+          state.qs.lastOk = false;
+          state.qs.wrongClickedKey = clickedKey;
+          state.qs.streak = 0;
+          state.qs.history.push({ scene: item.scene, key: item.key, nom: targetStruct.court, ok: false });
+          sonErreur();
+        }
+
+        updateStageHeaderAndControls();
+        renderQuizScenePanel();
+      }
+
+      function handleTapeSubmit(userText, gaveUp) {
+        if (state.qs.answered || state.qs.finished) return;
+        const item = state.qs.items[state.qs.index];
+        if (!item) return;
+        const targetStruct = SCENES[item.scene].structures[item.key];
+        const dec = decodedScenes[state.sceneId];
+        const anc = dec && dec.anchors[item.key];
+
+        const res = gaveUp ? { ok: false } : checkTypedAnswer(userText, targetStruct);
+        state.qs.answered = true;
+        state.qs.exactMatch = !!res.exact;
+
+        if (res.ok) {
+          state.qs.lastOk = true;
+          state.qs.score++;
+          state.qs.streak++;
+          state.qs.bestStreak = Math.max(state.qs.bestStreak, state.qs.streak);
+          state.qs.history.push({ scene: item.scene, key: item.key, nom: targetStruct.court, ok: true });
+          sonSucces(state.qs.streak);
+          if (anc) triggerGoldenBurst(anc.x_pct, anc.y_pct);
+        } else {
+          state.qs.lastOk = false;
+          state.qs.wrongClickedKey = null;
+          state.qs.streak = 0;
+          state.qs.history.push({ scene: item.scene, key: item.key, nom: targetStruct.court, ok: false });
+          sonErreur();
+        }
+
+        updateStageHeaderAndControls();
+        renderQuizScenePanel();
+      }
+
+      function renderQuizScenePanel() {
+        const sc = SCENES[state.sceneId];
+
+        /* 1. Mode launcher view when no active quiz run */
+        if (!state.qs.active) {
+          panneauDroit.innerHTML =
+            '<div class="carte-verre qs-panneau-bloc">' +
+            '  <div>' +
+            '    <span class="qs-sur">Quiz Scène 3D · Leuco3D</span>' +
+            "    <h2>Identifie sur le rendu 3D</h2>" +
+            "  </div>" +
+            "  <p>Teste ta reconnaissance visuelle sur <b>" + escapeHtml(sc.onglet) + "</b> ou lance le parcours complet sur les 3 scènes d'immunité.</p>" +
+            '  <div class="qs-modes">' +
+            '    <button type="button" data-launch-qs="pointe">' +
+            "      <b>👆 Pointe-le · Scène " + sc.num + "</b>" +
+            "      <span>Clique directement sur la cellule ou molécule demandée dans la scène 3D.</span>" +
+            "      <i>" + starsBadgeText(sc.id + "_pointe") + "</i>" +
+            "    </button>" +
+            '    <button type="button" data-launch-qs="tape">' +
+            "      <b>⌨ Tape-le · Scène " + sc.num + "</b>" +
+            "      <span>La structure s'illumine en or : écris son nom (tolérance aux accents et synonymes).</span>" +
+            "      <i>" + starsBadgeText(sc.id + "_tape") + "</i>" +
+            "    </button>" +
+            '    <button type="button" data-launch-qs="parcours_pointe">' +
+            "      <b>🏆 Parcours Global 3 Scènes (Pointe-le)</b>" +
+            "      <span>12 structures clés : Phagocytose, Anticorps &amp; Lymphocytes T cytotoxiques.</span>" +
+            "      <i>" + starsBadgeText("global_parcours_pointe") + "</i>" +
+            "    </button>" +
+            '    <button type="button" data-launch-qs="parcours_tape">' +
+            "      <b>🏆 Parcours Global 3 Scènes (Tape-le)</b>" +
+            "      <span>Révise l'orthographe scientifique complète des 3 mécanismes immunitaires.</span>" +
+            "      <i>" + starsBadgeText("global_parcours_tape") + "</i>" +
+            "    </button>" +
+            "  </div>" +
+            '  <button type="button" class="bouton-secondaire" id="qs-vers-qcm">🧠 Passer au Quiz Spécificité (QCM)</button>' +
+            "</div>";
+
+          panneauDroit.querySelectorAll("[data-launch-qs]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              sonClic();
+              startQuizScene(btn.getAttribute("data-launch-qs"));
+            });
+          });
+          document.getElementById("qs-vers-qcm").addEventListener("click", function () {
+            sonClic();
+            setMode("qcm");
+          });
+          return;
+        }
+
+        /* 2. Bilan view when finished */
+        if (state.qs.finished) {
+          const total = state.qs.items.length || 1;
+          const pct = Math.round((state.qs.score / total) * 100);
+          const stars = pct >= 95 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+
+          const recapHtml = state.qs.history
+            .map(function (h) {
+              return (
+                '<div class="bilan-ligne ' + (h.ok ? "" : "rate") + '" data-review-scene="' + h.scene + '" data-review-key="' + h.key + '" title="Cliquer pour ouvrir la fiche SVT">' +
+                "  <span>" + escapeHtml(h.nom) + "</span>" +
+                '  <em class="' + (h.ok ? "ok" : "ko") + '">' + (h.ok ? "✓ Réussi" : "À revoir") + "</em>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          panneauDroit.innerHTML =
+            '<div class="carte-verre qs-panneau-bloc">' +
+            '  <div class="qs-bilan">' +
+            '    <span class="qs-sur">Bilan du Quiz 3D</span>' +
+            '    <div class="qs-etoiles" aria-label="' + stars + ' étoiles sur 3">' + starsHtml(stars) + "</div>" +
+            '    <div class="qs-grand">' + state.qs.score + "<small> / " + total + "</small></div>" +
+            '    <div class="bilan-stats">' +
+            "      <div><b>" + pct + "%</b><span>Précision</span></div>" +
+            "      <div><b>×" + state.qs.bestStreak + "</b><span>Meilleure série</span></div>" +
+            "      <div><b>" + stars + "/3</b><span>Étoiles</span></div>" +
+            "    </div>" +
+            '    <div class="bilan-recap">' + recapHtml + "</div>" +
+            '    <div class="qs-actions" style="width:100%">' +
+            '      <button type="button" class="bouton-or" id="qs-rejouer">Recommencer</button>' +
+            '      <button type="button" class="bouton-secondaire" style="flex:1" id="qs-changer">Autres modes</button>' +
+            '      <button type="button" class="bouton-secondaire" style="flex:1" id="qs-aller-qcm">🧠 QCM SVT</button>' +
+            "    </div>" +
+            "  </div>" +
+            "</div>";
+
+          document.getElementById("qs-rejouer").addEventListener("click", function () {
+            sonClic();
+            startQuizScene(state.qs.submode);
+          });
+          document.getElementById("qs-changer").addEventListener("click", function () {
+            sonClic();
+            state.qs.active = false;
+            updateStageHeaderAndControls();
+            renderQuizScenePanel();
+          });
+          document.getElementById("qs-aller-qcm").addEventListener("click", function () {
+            sonClic();
+            setMode("qcm");
+          });
+
+          panneauDroit.querySelectorAll("[data-review-key]").forEach(function (row) {
+            row.addEventListener("click", function () {
+              sonClic();
+              state.sceneId = row.getAttribute("data-review-scene");
+              state.selectedKey = row.getAttribute("data-review-key");
+              setMode("explorer");
+            });
+          });
+          return;
+        }
+
+        /* 3. Active Question View (Pointe-le or Tape-le) */
+        const item = state.qs.items[state.qs.index];
+        const targetStruct = SCENES[item.scene].structures[item.key];
+        const total = state.qs.items.length;
+        const progPct = Math.round(((state.qs.index + (state.qs.answered ? 1 : 0)) / total) * 100);
+        const isTape = state.qs.submode === "tape" || state.qs.submode === "parcours_tape";
+        const isParcours = state.qs.submode.indexOf("parcours") === 0;
+
+        let hintHtml = "";
+        if (state.qs.hintLevel >= 1) {
+          hintHtml += '<p class="qs-indice-texte">💡 ' + escapeHtml(targetStruct.indice) + "</p>";
+        }
+        if (isTape && state.qs.hintLevel >= 1) {
+          hintHtml += '<p class="qs-indice-texte" style="font-family:monospace;letter-spacing:0.05em">' +
+            escapeHtml(buildMaskedPattern(targetStruct.nom, state.qs.hintLevel)) + "</p>";
+        }
+
+        let feedbackHtml = "";
+        if (state.qs.answered) {
+          if (state.qs.lastOk) {
+            const precisionNote = isTape && !state.qs.exactMatch
+              ? " <em>(Orthographe retenue : <b>" + escapeHtml(targetStruct.nom) + "</b>)</em>"
+              : "";
+            feedbackHtml =
+              '<div class="qs-retour ok">' +
+              '  <strong class="titre-retour">✓ Exact ! ' + escapeHtml(targetStruct.nom) + "</strong>" +
+              "  <p>" + escapeHtml(targetStruct.resume) + precisionNote + "</p>" +
+              "</div>";
+          } else {
+            const wrongStruct = state.qs.wrongClickedKey ? SCENES[item.scene].structures[state.qs.wrongClickedKey] : null;
+            const distinction = wrongStruct
+              ? "Là, tu as cliqué sur <b>" + escapeHtml(wrongStruct.nom) + "</b>. <b>" + escapeHtml(targetStruct.nom) + "</b> est indiqué par l'anneau d'or sur la scène."
+              : "La structure illuminée en or est : <b>" + escapeHtml(targetStruct.nom) + "</b>.";
+            feedbackHtml =
+              '<div class="qs-retour ko">' +
+              '  <strong class="titre-retour">✕ Pas tout à fait</strong>' +
+              "  <p>" + distinction + "</p>" +
+              "  <p>" + escapeHtml(targetStruct.resume) + "</p>" +
+              "</div>";
+          }
+        }
+
+        panneauDroit.innerHTML =
+          '<div class="carte-verre qs-panneau-bloc">' +
+          '  <div class="qs-tete">' +
+          "    <span>" + (isParcours ? "🏆 Parcours · " : "") + "Question " + (state.qs.index + 1) + " / " + total + "</span>" +
+          '    <span class="qs-score">' +
+          (state.qs.streak >= 2 ? "🔥 ×" + state.qs.streak + " · " : "") +
+          "Score " + state.qs.score + "/" + total +
+          "</span>" +
+          "  </div>" +
+          '  <div class="qs-prog"><i style="width:' + progPct + '%"></i></div>' +
+          '  <div class="qs-consigne-boite">' +
+          '    <span class="qs-sur">' +
+          (isTape ? "Quelle est la structure illuminée en or ?" : "Clique sur cet élément dans la scène 3D :") +
+          "</span>" +
+          (isTape
+            ? '    <div class="qs-nom">' + (state.qs.answered ? escapeHtml(targetStruct.nom) : "Structure mystère · Scène " + SCENES[item.scene].num) + "</div>"
+            : '    <div class="qs-nom">' + escapeHtml(targetStruct.nom) + "</div>") +
+          hintHtml +
+          "  </div>" +
+          (isTape && !state.qs.answered
+            ? '  <form class="qs-form" id="qs-tape-form" autocomplete="off">' +
+              '    <input type="text" class="qs-saisie" id="qs-champ" placeholder="Ex : anticorps, phagocyte..." required />' +
+              '    <button type="submit" class="qs-ok">Valider</button>' +
+              "  </form>"
+            : "") +
+          feedbackHtml +
+          '  <div class="qs-actions">' +
+          (!state.qs.answered
+            ? '    <button type="button" class="pilule-btn" id="qs-btn-indice"' +
+              (state.qs.hintLevel >= (isTape ? 2 : 1) ? " disabled" : "") +
+              ">💡 Indice</button>" +
+              '    <button type="button" class="pilule-btn" id="qs-btn-passer">Voir la réponse</button>'
+            : '    <button type="button" class="qs-suite bouton-or" id="qs-btn-suivante">' +
+              (state.qs.index + 1 >= total ? "Voir le bilan" : "Suivante") +
+              " <kbd>Entrée</kbd></button>") +
+          '    <button type="button" class="pilule-btn" id="qs-btn-quitter">Modes</button>' +
+          "  </div>" +
+          "</div>";
+
+        const champ = document.getElementById("qs-champ");
+        if (champ) {
+          setTimeout(function () {
+            champ.focus();
+          }, 20);
+        }
+
+        const form = document.getElementById("qs-tape-form");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            handleTapeSubmit(champ.value, false);
+          });
+        }
+
+        const btnIndice = document.getElementById("qs-btn-indice");
+        if (btnIndice) {
+          btnIndice.addEventListener("click", function () {
+            sonClic();
+            state.qs.hintLevel++;
+            renderQuizScenePanel();
+          });
+        }
+
+        const btnPasser = document.getElementById("qs-btn-passer");
+        if (btnPasser) {
+          btnPasser.addEventListener("click", function () {
+            if (isTape) {
+              handleTapeSubmit("", true);
+            } else {
+              state.qs.answered = true;
+              state.qs.lastOk = false;
+              state.qs.wrongClickedKey = null;
+              state.qs.streak = 0;
+              state.qs.history.push({ scene: item.scene, key: item.key, nom: targetStruct.court, ok: false });
+              sonErreur();
+              updateStageHeaderAndControls();
+              renderQuizScenePanel();
+            }
+          });
+        }
+
+        const btnSuiv = document.getElementById("qs-btn-suivante");
+        if (btnSuiv) {
+          btnSuiv.addEventListener("click", function () {
+            sonClic();
+            nextQuizSceneQuestion();
+          });
+        }
+
+        document.getElementById("qs-btn-quitter").addEventListener("click", function () {
+          sonClic();
+          state.qs.active = false;
+          updateStageHeaderAndControls();
+          renderQuizScenePanel();
+        });
+      }
+
+      /* -------- D. CONCEPTUAL SVT QCM PANEL (🧠 Quiz Spécificité) -------- */
+      function syncQcmScene() {
+        const q = QCM_BANK[state.qcm.index];
+        if (q && q.scene !== state.sceneId) {
+          state.sceneId = q.scene;
+        }
+      }
+
+      function answerQcm(choiceIdx) {
+        if (state.qcm.answered || state.qcm.finished) return;
+        const q = QCM_BANK[state.qcm.index];
+        state.qcm.answered = true;
+        state.qcm.chosenIndex = choiceIdx;
+
+        const isOk = choiceIdx === q.bonne;
+        if (isOk) {
+          state.qcm.score++;
+          state.qcm.streak++;
+          state.qcm.bestStreak = Math.max(state.qcm.bestStreak, state.qcm.streak);
+          sonSucces(state.qcm.streak);
+
+          const dec = decodedScenes[state.sceneId];
+          const firstKey = q.answerKeys && q.answerKeys[0];
+          const anc = dec && firstKey && dec.anchors[firstKey];
+          if (anc) triggerGoldenBurst(anc.x_pct, anc.y_pct);
+        } else {
+          state.qcm.streak = 0;
+          sonErreur();
+        }
+
+        state.qcm.history.push({
+          surtitre: q.surtitre,
+          scene: q.scene,
+          key: (q.answerKeys && q.answerKeys[0]) || SCENES[q.scene].defautKey,
+          ok: isOk
+        });
+
+        updateStageHeaderAndControls();
+        renderQcmPanel();
+      }
+
+      function nextQcmQuestion() {
+        if (state.qcm.index + 1 >= QCM_BANK.length) {
+          state.qcm.finished = true;
+          const stars = state.qcm.score >= 9 ? 3 : state.qcm.score >= 7 ? 2 : state.qcm.score >= 4 ? 1 : 0;
+          const prev = state.scores.qcm_specificite;
+          if (!prev || stars >= prev.stars) {
+            state.scores.qcm_specificite = { stars: stars, best: state.qcm.score + "/" + QCM_BANK.length };
+            saveScores();
+          }
+          if (stars >= 2) sonVictoire();
+          updateStageHeaderAndControls();
+          renderQcmPanel();
+          return;
+        }
+        state.qcm.index++;
+        state.qcm.answered = false;
+        state.qcm.chosenIndex = null;
+        syncQcmScene();
+        updateStageHeaderAndControls();
+        renderQcmPanel();
+      }
+
+      function resetQcm() {
+        state.qcm.index = 0;
+        state.qcm.score = 0;
+        state.qcm.streak = 0;
+        state.qcm.bestStreak = 0;
+        state.qcm.answered = false;
+        state.qcm.chosenIndex = null;
+        state.qcm.finished = false;
+        state.qcm.history = [];
+        syncQcmScene();
+        updateStageHeaderAndControls();
+        renderQcmPanel();
+      }
+
+      function renderQcmPanel() {
+        const total = QCM_BANK.length;
+
+        if (state.qcm.finished) {
+          const pct = Math.round((state.qcm.score / total) * 100);
+          const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
+          const recapHtml = state.qcm.history
+            .map(function (h, idx) {
+              return (
+                '<div class="bilan-ligne ' + (h.ok ? "" : "rate") + '" data-qcm-scene="' + h.scene + '" data-qcm-key="' + h.key + '">' +
+                "  <span>" + (idx + 1) + ". " + escapeHtml(h.surtitre) + "</span>" +
+                '  <em class="' + (h.ok ? "ok" : "ko") + '">' + (h.ok ? "✓ Juste" : "À revoir") + "</em>" +
+                "</div>"
+              );
+            })
+            .join("");
+
+          panneauDroit.innerHTML =
+            '<div class="carte-verre qs-panneau-bloc">' +
+            '  <div class="qs-bilan">' +
+            '    <span class="qs-sur">Bilan SVT · Spécificité &amp; Défenses</span>' +
+            '    <div class="qs-etoiles">' + starsHtml(stars) + "</div>" +
+            '    <div class="qs-grand">' + state.qcm.score + "<small> / " + total + "</small></div>" +
+            '    <div class="bilan-stats">' +
+            "      <div><b>" + pct + "%</b><span>Réussite</span></div>" +
+            "      <div><b>×" + state.qcm.bestStreak + "</b><span>Série max</span></div>" +
+            "      <div><b>" + stars + "/3</b><span>Étoiles</span></div>" +
+            "    </div>" +
+            '    <div class="bilan-recap">' + recapHtml + "</div>" +
+            '    <div class="qs-actions" style="width:100%">' +
+            '      <button type="button" class="bouton-or" id="qcm-recommencer">Recommencer le QCM</button>' +
+            '      <button type="button" class="bouton-secondaire" style="width:100%" id="qcm-retour-explorer">🔬 Retour à l\'exploration 3D</button>' +
+            "    </div>" +
+            "  </div>" +
+            "</div>";
+
+          document.getElementById("qcm-recommencer").addEventListener("click", function () {
+            sonClic();
+            resetQcm();
+          });
+          document.getElementById("qcm-retour-explorer").addEventListener("click", function () {
+            sonClic();
+            setMode("explorer");
+          });
+          panneauDroit.querySelectorAll("[data-qcm-key]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              sonClic();
+              state.sceneId = el.getAttribute("data-qcm-scene");
+              state.selectedKey = el.getAttribute("data-qcm-key");
+              setMode("explorer");
+            });
+          });
+          return;
+        }
+
+        const q = QCM_BANK[state.qcm.index];
+        const progPct = Math.round(((state.qcm.index + (state.qcm.answered ? 1 : 0)) / total) * 100);
+        const lettres = ["A", "B", "C", "D"];
+
+        const choixHtml = q.choix
+          .map(function (c, idx) {
+            let cls = "qcm-choix";
+            if (state.qcm.answered) {
+              if (idx === q.bonne) cls += " bon";
+              else if (idx === state.qcm.chosenIndex) cls += " faux";
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-qcm-idx="' + idx + '"' + (state.qcm.answered ? " disabled" : "") + ">" +
+              '  <span class="qcm-lettre">' + lettres[idx] + "</span>" +
+              "  <span>" + escapeHtml(c) + "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        let explicationHtml = "";
+        if (state.qcm.answered) {
+          const ok = state.qcm.chosenIndex === q.bonne;
+          explicationHtml =
+            '<div class="qs-retour ' + (ok ? "ok" : "ko") + '">' +
+            '  <strong class="titre-retour">' + (ok ? "✓ Bonne réponse !" : "✕ À retenir :") + "</strong>" +
+            "  <p>" + escapeHtml(q.explication) + "</p>" +
+            "</div>" +
+            '<button type="button" class="qs-suite bouton-or" id="qcm-suivante">' +
+            (state.qcm.index + 1 >= total ? "Voir mon score SVT" : "Question suivante") +
+            " <kbd>Entrée</kbd></button>";
+        }
+
+        panneauDroit.innerHTML =
+          '<div class="carte-verre qs-panneau-bloc">' +
+          '  <div class="qs-tete">' +
+          "    <span>QCM SVT · " + (state.qcm.index + 1) + " / " + total + "</span>" +
+          '    <span class="qs-score">Score ' + state.qcm.score + "/" + total + "</span>" +
+          "  </div>" +
+          '  <div class="qs-prog"><i style="width:' + progPct + '%"></i></div>' +
+          '  <div>' +
+          '    <span class="qs-sur">' + escapeHtml(q.surtitre) + "</span>" +
+          '    <p class="qcm-contexte">Scène ' + SCENES[q.scene].num + " affichée automatiquement à gauche</p>" +
+          '    <h2 class="qcm-question">' + escapeHtml(q.question) + "</h2>" +
+          "  </div>" +
+          '  <div class="qcm-options">' + choixHtml + "</div>" +
+          explicationHtml +
+          "</div>";
+
+        panneauDroit.querySelectorAll("[data-qcm-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            answerQcm(Number(btn.getAttribute("data-qcm-idx")));
+          });
+        });
+
+        const btnSuiv = document.getElementById("qcm-suivante");
+        if (btnSuiv) {
+          btnSuiv.addEventListener("click", function () {
+            sonClic();
+            nextQcmQuestion();
+          });
+        }
+      }
+
+      /* ========================================================================
+         9. EVENT LISTENERS (Pointer Hit-Testing, Navigation, Keyboard, Theme)
+         ======================================================================== */
+      function setScene(newSceneId) {
+        if (!SCENES[newSceneId]) return;
+        state.sceneId = newSceneId;
+        state.hoverKey = null;
+        state.selectedKey = SCENES[newSceneId].defautKey;
+
+        /* If user manually switches scene tab while inside a single-scene quiz, return cleanly to quiz launcher for that scene */
+        if (state.mode === "quiz_scene" && state.qs.active && state.qs.submode.indexOf("parcours") === -1) {
+          state.qs.active = false;
+        }
+
+        updateStageHeaderAndControls();
+        renderRightPanel();
+      }
+
+      function setMode(newMode) {
+        state.mode = newMode;
+        state.hoverKey = null;
+        survolEl.hidden = true;
+
+        if (newMode === "qcm" && !state.qcm.finished) {
+          syncQcmScene();
+        } else if (newMode === "quiz_scene" && state.qs.active && !state.qs.finished) {
+          syncQuizItemScene();
+        }
+
+        updateStageHeaderAndControls();
+        renderRightPanel();
+      }
+
+      function toggleVideoSlow() {
+        state.videoSlow = !state.videoSlow;
+        videoScene.playbackRate = state.videoSlow ? 0.5 : 1.0;
+        const btn = document.getElementById("btn-video-ralenti");
+        if (btn) {
+          btn.classList.toggle("actif", state.videoSlow);
+          btn.setAttribute("aria-pressed", state.videoSlow ? "true" : "false");
+          btn.textContent = state.videoSlow ? "🐢 Ralenti 0.5× actif" : "🐢 Ralenti cours 0.5×";
+        }
+      }
+
+      /* Stage Mouse Move -> Smart Molecular Hit-Testing & Floating Tooltip */
+      cadreScene.addEventListener("mousemove", function (e) {
+        if (state.mode === "video") {
+          survolEl.hidden = true;
+          return;
+        }
+        if (e.target.closest("#calque-reperes") || e.target.closest("#lecteur-video")) {
+          survolEl.hidden = true;
+          return;
+        }
+
+        const rect = cadreScene.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const gx = ((e.clientX - rect.left) / rect.width) * 640;
+        const gy = ((e.clientY - rect.top) / rect.height) * 360;
+
+        const isQuizPointe =
+          state.mode === "quiz_scene" &&
+          state.qs.active &&
+          !state.qs.finished &&
+          !state.qs.answered &&
+          (state.qs.submode === "pointe" || state.qs.submode === "parcours_pointe");
+
+        const picked = pickStructureAt(state.sceneId, gx, gy, isQuizPointe);
+
+        if (picked !== state.hoverKey) {
+          state.hoverKey = picked;
+          syncPinActiveClasses();
+          requestMaskRedraw();
+        }
+
+        if (state.mode === "explorer" && picked && SCENES[state.sceneId].structures[picked]) {
+          const st = SCENES[state.sceneId].structures[picked];
+          survolNom.textContent = st.court;
+          survolAction.textContent = picked === "paroi" ? "· Paroi vasculaire" : "· Clic fiche SVT";
+          const pad = 16;
+          const maxX = window.innerWidth - 250;
+          const maxY = window.innerHeight - 48;
+          survolEl.style.transform =
+            "translate(" + Math.min(maxX, e.clientX + pad) + "px, " + Math.min(maxY, e.clientY + pad) + "px)";
+          survolEl.hidden = false;
+        } else {
+          survolEl.hidden = true;
+        }
+      });
+
+      cadreScene.addEventListener("mouseleave", function () {
+        state.hoverKey = null;
+        survolEl.hidden = true;
+        syncPinActiveClasses();
+        requestMaskRedraw();
+      });
+
+      /* Stage Click -> Open SVT Fiche (Explorer) or Validate Structure (Pointe-le) */
+      cadreScene.addEventListener("click", function (e) {
+        if (state.mode === "video") return;
+        if (e.target.closest("#calque-reperes") || e.target.closest("#lecteur-video")) return;
+
+        const rect = cadreScene.getBoundingClientRect();
+        const gx = ((e.clientX - rect.left) / rect.width) * 640;
+        const gy = ((e.clientY - rect.top) / rect.height) * 360;
+
+        if (state.mode === "explorer") {
+          const picked = pickStructureAt(state.sceneId, gx, gy, false);
+          if (picked && SCENES[state.sceneId].structures[picked]) {
+            sonClic();
+            state.selectedKey = picked;
+            syncPinActiveClasses();
+            requestMaskRedraw();
+            renderExplorerPanel();
+          }
+        } else if (
+          state.mode === "quiz_scene" &&
+          state.qs.active &&
+          !state.qs.finished &&
+          !state.qs.answered &&
+          (state.qs.submode === "pointe" || state.qs.submode === "parcours_pointe")
+        ) {
+          const pickedQuiz = pickStructureAt(state.sceneId, gx, gy, true);
+          handlePointeClick(pickedQuiz);
+        }
+      });
+
+      /* Top Bar Controls */
+      document.getElementById("btn-accueil").addEventListener("click", function () {
+        sonClic();
+        setMode("explorer");
+      });
+
+      document.querySelectorAll(".onglet-scene").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          sonClic();
+          setScene(btn.getAttribute("data-scene"));
+        });
+      });
+
+      document.querySelectorAll(".btn-mode").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          sonClic();
+          setMode(btn.getAttribute("data-mode"));
+        });
+      });
+
+      /* Classroom Pins Checkbox */
+      document.getElementById("coche-reperes").addEventListener("change", function (e) {
+        sonClic();
+        state.showPins = e.target.checked;
+        renderClassroomPins();
+      });
+
+      /* Video Player Overlay Buttons */
+      document.getElementById("btn-video-play").addEventListener("click", function () {
+        if (videoScene.paused) videoScene.play().catch(function () {});
+        else videoScene.pause();
+      });
+
+      document.getElementById("btn-video-ralenti").addEventListener("click", function () {
+        sonClic();
+        toggleVideoSlow();
+        if (state.mode === "video") renderVideoPanel();
+      });
+
+      document.getElementById("btn-retour-cliquable").addEventListener("click", function () {
+        sonClic();
+        setMode("explorer");
+      });
+
+      document.getElementById("btn-secours-cliquable").addEventListener("click", function () {
+        sonClic();
+        setMode("explorer");
+      });
+
+      document.getElementById("btn-video-retry").addEventListener("click", function () {
+        sonClic();
+        syncVideoPlayer();
+      });
+
+      /* Sound & Theme Toggles */
+      function syncSoundIcon() {
+        const btn = document.getElementById("btn-son");
+        btn.setAttribute("aria-pressed", state.soundEnabled ? "true" : "false");
+        document.getElementById("ico-son-on").hidden = !state.soundEnabled;
+        document.getElementById("ico-son-off").hidden = state.soundEnabled;
+      }
+
+      document.getElementById("btn-son").addEventListener("click", function () {
+        state.soundEnabled = !state.soundEnabled;
+        try {
+          localStorage.setItem(STORAGE_SON_KEY, state.soundEnabled ? "1" : "0");
+        } catch (e) {}
+        syncSoundIcon();
+        if (state.soundEnabled) sonClic();
+      });
+
+      function syncThemeIcon() {
+        const isClair = document.documentElement.getAttribute("data-theme") === "clair";
+        document.getElementById("ico-lune").hidden = isClair;
+        document.getElementById("ico-soleil").hidden = !isClair;
+      }
+
+      document.getElementById("btn-theme").addEventListener("click", function () {
+        const isClair = document.documentElement.getAttribute("data-theme") === "clair";
+        if (isClair) {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.setItem(STORAGE_THEME_KEY, "sombre"); } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", "clair");
+          try { localStorage.setItem(STORAGE_THEME_KEY, "clair"); } catch (e) {}
+        }
+        syncThemeIcon();
+        sonClic();
+      });
+
+      /* Keyboard Shortcuts (1/2/3 Scenes, Space/Enter Next or Video, Escape Exit Quiz) */
+      document.addEventListener("keydown", function (e) {
+        const tag = (e.target && e.target.tagName) || "";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA";
+
+        if (e.key === "Escape") {
+          if (state.mode !== "explorer") {
+            e.preventDefault();
+            setMode("explorer");
+          }
+          return;
+        }
+
+        if (isTyping) return;
+
+        if (e.key === "1") {
+          setScene("scene1");
+        } else if (e.key === "2") {
+          setScene("scene2");
+        } else if (e.key === "3") {
+          setScene("scene3");
+        } else if (e.key === "Enter" || e.key === " ") {
+          if (state.mode === "quiz_scene" && state.qs.active && !state.qs.finished && state.qs.answered) {
+            e.preventDefault();
+            nextQuizSceneQuestion();
+          } else if (state.mode === "qcm" && !state.qcm.finished && state.qcm.answered) {
+            e.preventDefault();
+            nextQcmQuestion();
+          } else if (e.key === " " && (state.mode === "explorer" || state.mode === "video") && tag !== "BUTTON") {
+            e.preventDefault();
+            setMode(state.mode === "video" ? "explorer" : "video");
+          }
+        }
+      });
+
+      /* ========================================================================
+         10. BOOTSTRAP
+         ======================================================================== */
+      initIdMaps();
+      syncSoundIcon();
+      syncThemeIcon();
+      updateStageHeaderAndControls();
+      renderRightPanel();
+    })();
+  </script>
+</body>
+</html>
